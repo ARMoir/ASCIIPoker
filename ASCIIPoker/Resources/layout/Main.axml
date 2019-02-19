@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<ScrollView 
+      xmlns:android="http://schemas.android.com/apk/res/android"
+      android:id="@+id/scroll" 
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content">
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:ads="http://schemas.android.com/tools"
     android:orientation="vertical"
@@ -180,3 +185,4 @@
         ads:adSize="BANNER"
         ads:adUnitId="ca-app-pub-5231401610731728/7923821355" />
 </LinearLayout>
+	 </ScrollView>

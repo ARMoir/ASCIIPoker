@@ -24,7 +24,7 @@ using System.ComponentModel;
 namespace ASCIIPoker
 {
 
-    [Activity(Label = "ASCIIPoker", MainLauncher = true, Icon = "@drawable/ic_launcher", ScreenOrientation = ScreenOrientation.Portrait)]
+    [Activity(Label = "ASCIIPoker", MainLauncher = true, Icon = "@drawable/ic_launcher", ConfigurationChanges = Android.Content.PM.ConfigChanges.Orientation | Android.Content.PM.ConfigChanges.ScreenSize, ParentActivity = typeof(MainActivity))]
 
     public class MainActivity : Activity
     {
