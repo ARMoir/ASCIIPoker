@@ -250,7 +250,7 @@ namespace ASCIIPoker
             int CardWidth = (int)(metric.WidthPixels / 5);
             int ButtonWidth = (int)(metric.WidthPixels / 6);
             int HandWidth = (int)(metric.WidthPixels / 1);
-            int Height = (int)(metric.HeightPixels / 7.7);
+            int Height = (int)(metric.HeightPixels / 7.3);
             
             Card1.LayoutParameters.Width = CardWidth;
             Card2.LayoutParameters.Width = CardWidth;
