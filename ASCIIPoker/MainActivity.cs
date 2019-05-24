@@ -20,6 +20,7 @@ using System.Security.Cryptography;
 using Android.Gms.Ads;
 using System.Runtime.Remoting.Contexts;
 using System.ComponentModel;
+using Xamarin.Essentials;
 
 namespace ASCIIPoker
 {
@@ -106,10 +107,10 @@ namespace ASCIIPoker
 
             if (MenuItem == "About")
             {
-
+                var Version = AppInfo.VersionString;
                 Android.App.AlertDialog.Builder builder = new Android.App.AlertDialog.Builder(this);
                 builder.SetTitle("About ASCIIPoker");
-                builder.SetMessage("Created by Alex Moir" + (Char)10 + "AlexRMoir@Gmail.com" + (Char)10 + (Char)10 + "ASCII American Standard Code for Information Interchange.");
+                builder.SetMessage(Version + (Char)10 + "Created by Alex Moir" + (Char)10 + "AlexRMoir@Gmail.com" + (Char)10 + (Char)10 + "ASCII American Standard Code for Information Interchange.");
                 Android.App.AlertDialog dialog = builder.Create();
                 dialog.Show();
             }
