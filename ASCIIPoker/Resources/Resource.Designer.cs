@@ -3039,71 +3039,71 @@ namespace ASCIIPoker
 			// aapt resource value: 0x7f0d0032
 			public const int ALT = 2131558450;
 			
-			// aapt resource value: 0x7f0d00ad
-			public const int BetR1 = 2131558573;
+			// aapt resource value: 0x7f0d00ae
+			public const int BetR1 = 2131558574;
 			
-			// aapt resource value: 0x7f0d00af
-			public const int BetR2 = 2131558575;
+			// aapt resource value: 0x7f0d00b0
+			public const int BetR2 = 2131558576;
+			
+			// aapt resource value: 0x7f0d00ab
+			public const int BetSpinner = 2131558571;
 			
 			// aapt resource value: 0x7f0d00aa
-			public const int BetSpinner = 2131558570;
-			
-			// aapt resource value: 0x7f0d00a9
-			public const int Bottomtext = 2131558569;
-			
-			// aapt resource value: 0x7f0d00a4
-			public const int CCard1 = 2131558564;
+			public const int Bottomtext = 2131558570;
 			
 			// aapt resource value: 0x7f0d00a5
-			public const int CCard2 = 2131558565;
+			public const int CCard1 = 2131558565;
 			
 			// aapt resource value: 0x7f0d00a6
-			public const int CCard3 = 2131558566;
+			public const int CCard2 = 2131558566;
 			
 			// aapt resource value: 0x7f0d00a7
-			public const int CCard4 = 2131558567;
+			public const int CCard3 = 2131558567;
 			
 			// aapt resource value: 0x7f0d00a8
-			public const int CCard5 = 2131558568;
+			public const int CCard4 = 2131558568;
+			
+			// aapt resource value: 0x7f0d00a9
+			public const int CCard5 = 2131558569;
 			
 			// aapt resource value: 0x7f0d0033
 			public const int CTRL = 2131558451;
 			
-			// aapt resource value: 0x7f0d009d
-			public const int Card1 = 2131558557;
-			
 			// aapt resource value: 0x7f0d009e
-			public const int Card2 = 2131558558;
+			public const int Card1 = 2131558558;
 			
 			// aapt resource value: 0x7f0d009f
-			public const int Card3 = 2131558559;
+			public const int Card2 = 2131558559;
 			
 			// aapt resource value: 0x7f0d00a0
-			public const int Card4 = 2131558560;
+			public const int Card3 = 2131558560;
 			
 			// aapt resource value: 0x7f0d00a1
-			public const int Card5 = 2131558561;
+			public const int Card4 = 2131558561;
 			
-			// aapt resource value: 0x7f0d00a3
-			public const int CompCardBar = 2131558563;
+			// aapt resource value: 0x7f0d00a2
+			public const int Card5 = 2131558562;
 			
-			// aapt resource value: 0x7f0d00ac
-			public const int Deal = 2131558572;
+			// aapt resource value: 0x7f0d00a4
+			public const int CompCardBar = 2131558564;
 			
-			// aapt resource value: 0x7f0d00ae
-			public const int Draw = 2131558574;
+			// aapt resource value: 0x7f0d00ad
+			public const int Deal = 2131558573;
+			
+			// aapt resource value: 0x7f0d00af
+			public const int Draw = 2131558575;
 			
 			// aapt resource value: 0x7f0d0034
 			public const int FUNCTION = 2131558452;
 			
-			// aapt resource value: 0x7f0d00b0
-			public const int Fold = 2131558576;
+			// aapt resource value: 0x7f0d00b1
+			public const int Fold = 2131558577;
 			
 			// aapt resource value: 0x7f0d0035
 			public const int META = 2131558453;
 			
-			// aapt resource value: 0x7f0d009c
-			public const int MyCardBar = 2131558556;
+			// aapt resource value: 0x7f0d009d
+			public const int MyCardBar = 2131558557;
 			
 			// aapt resource value: 0x7f0d0036
 			public const int SHIFT = 2131558454;
@@ -3111,11 +3111,11 @@ namespace ASCIIPoker
 			// aapt resource value: 0x7f0d0037
 			public const int SYM = 2131558455;
 			
-			// aapt resource value: 0x7f0d009b
-			public const int Trophies = 2131558555;
+			// aapt resource value: 0x7f0d009c
+			public const int Trophies = 2131558556;
 			
-			// aapt resource value: 0x7f0d00cf
-			public const int action0 = 2131558607;
+			// aapt resource value: 0x7f0d00d0
+			public const int action0 = 2131558608;
 			
 			// aapt resource value: 0x7f0d007c
 			public const int action_bar = 2131558524;
@@ -3138,17 +3138,17 @@ namespace ASCIIPoker
 			// aapt resource value: 0x7f0d005a
 			public const int action_bar_title = 2131558490;
 			
-			// aapt resource value: 0x7f0d00cc
-			public const int action_container = 2131558604;
+			// aapt resource value: 0x7f0d00cd
+			public const int action_container = 2131558605;
 			
 			// aapt resource value: 0x7f0d007d
 			public const int action_context_bar = 2131558525;
 			
-			// aapt resource value: 0x7f0d00d3
-			public const int action_divider = 2131558611;
+			// aapt resource value: 0x7f0d00d4
+			public const int action_divider = 2131558612;
 			
-			// aapt resource value: 0x7f0d00cd
-			public const int action_image = 2131558605;
+			// aapt resource value: 0x7f0d00ce
+			public const int action_image = 2131558606;
 			
 			// aapt resource value: 0x7f0d0003
 			public const int action_menu_divider = 2131558403;
@@ -3165,20 +3165,20 @@ namespace ASCIIPoker
 			// aapt resource value: 0x7f0d005c
 			public const int action_mode_close_button = 2131558492;
 			
-			// aapt resource value: 0x7f0d00ce
-			public const int action_text = 2131558606;
+			// aapt resource value: 0x7f0d00cf
+			public const int action_text = 2131558607;
 			
-			// aapt resource value: 0x7f0d00dc
-			public const int actions = 2131558620;
+			// aapt resource value: 0x7f0d00dd
+			public const int actions = 2131558621;
 			
 			// aapt resource value: 0x7f0d005d
 			public const int activity_chooser_view_content = 2131558493;
 			
-			// aapt resource value: 0x7f0d009a
-			public const int adView = 2131558554;
+			// aapt resource value: 0x7f0d009b
+			public const int adView = 2131558555;
 			
-			// aapt resource value: 0x7f0d00b1
-			public const int adView2 = 2131558577;
+			// aapt resource value: 0x7f0d00b2
+			public const int adView2 = 2131558578;
 			
 			// aapt resource value: 0x7f0d0027
 			public const int add = 2131558439;
@@ -3210,8 +3210,8 @@ namespace ASCIIPoker
 			// aapt resource value: 0x7f0d0063
 			public const int buttonPanel = 2131558499;
 			
-			// aapt resource value: 0x7f0d00d0
-			public const int cancel_action = 2131558608;
+			// aapt resource value: 0x7f0d00d1
+			public const int cancel_action = 2131558609;
 			
 			// aapt resource value: 0x7f0d0045
 			public const int center = 2131558469;
@@ -3225,8 +3225,8 @@ namespace ASCIIPoker
 			// aapt resource value: 0x7f0d0073
 			public const int checkbox = 2131558515;
 			
-			// aapt resource value: 0x7f0d00d8
-			public const int chronometer = 2131558616;
+			// aapt resource value: 0x7f0d00d9
+			public const int chronometer = 2131558617;
 			
 			// aapt resource value: 0x7f0d004e
 			public const int clip_horizontal = 2131558478;
@@ -3237,8 +3237,8 @@ namespace ASCIIPoker
 			// aapt resource value: 0x7f0d0039
 			public const int collapseActionView = 2131558457;
 			
-			// aapt resource value: 0x7f0d00a2
-			public const int consoleView = 2131558562;
+			// aapt resource value: 0x7f0d00a3
+			public const int consoleView = 2131558563;
 			
 			// aapt resource value: 0x7f0d008d
 			public const int container = 2131558541;
@@ -3285,8 +3285,8 @@ namespace ASCIIPoker
 			// aapt resource value: 0x7f0d0030
 			public const int end = 2131558448;
 			
-			// aapt resource value: 0x7f0d00de
-			public const int end_padder = 2131558622;
+			// aapt resource value: 0x7f0d00df
+			public const int end_padder = 2131558623;
 			
 			// aapt resource value: 0x7f0d003f
 			public const int enterAlways = 2131558463;
@@ -3330,8 +3330,8 @@ namespace ASCIIPoker
 			// aapt resource value: 0x7f0d0062
 			public const int icon = 2131558498;
 			
-			// aapt resource value: 0x7f0d00dd
-			public const int icon_group = 2131558621;
+			// aapt resource value: 0x7f0d00de
+			public const int icon_group = 2131558622;
 			
 			// aapt resource value: 0x7f0d003a
 			public const int ifRoom = 2131558458;
@@ -3339,8 +3339,8 @@ namespace ASCIIPoker
 			// aapt resource value: 0x7f0d005f
 			public const int image = 2131558495;
 			
-			// aapt resource value: 0x7f0d00d9
-			public const int info = 2131558617;
+			// aapt resource value: 0x7f0d00da
+			public const int info = 2131558618;
 			
 			// aapt resource value: 0x7f0d0059
 			public const int italic = 2131558489;
@@ -3369,23 +3369,23 @@ namespace ASCIIPoker
 			// aapt resource value: 0x7f0d0061
 			public const int list_item = 2131558497;
 			
-			// aapt resource value: 0x7f0d00e4
-			public const int masked = 2131558628;
+			// aapt resource value: 0x7f0d00e5
+			public const int masked = 2131558629;
 			
-			// aapt resource value: 0x7f0d00d2
-			public const int media_actions = 2131558610;
-			
-			// aapt resource value: 0x7f0d00e0
-			public const int menu_about = 2131558624;
+			// aapt resource value: 0x7f0d00d3
+			public const int media_actions = 2131558611;
 			
 			// aapt resource value: 0x7f0d00e1
-			public const int menu_exit = 2131558625;
+			public const int menu_about = 2131558625;
 			
 			// aapt resource value: 0x7f0d00e2
-			public const int menu_sound = 2131558626;
+			public const int menu_exit = 2131558626;
 			
-			// aapt resource value: 0x7f0d00df
-			public const int message = 2131558623;
+			// aapt resource value: 0x7f0d00e3
+			public const int menu_sound = 2131558627;
+			
+			// aapt resource value: 0x7f0d00e0
+			public const int message = 2131558624;
 			
 			// aapt resource value: 0x7f0d0031
 			public const int middle = 2131558449;
@@ -3393,80 +3393,80 @@ namespace ASCIIPoker
 			// aapt resource value: 0x7f0d0053
 			public const int mini = 2131558483;
 			
-			// aapt resource value: 0x7f0d00be
-			public const int mr_art = 2131558590;
-			
-			// aapt resource value: 0x7f0d00b3
-			public const int mr_chooser_list = 2131558579;
-			
-			// aapt resource value: 0x7f0d00b6
-			public const int mr_chooser_route_desc = 2131558582;
+			// aapt resource value: 0x7f0d00bf
+			public const int mr_art = 2131558591;
 			
 			// aapt resource value: 0x7f0d00b4
-			public const int mr_chooser_route_icon = 2131558580;
-			
-			// aapt resource value: 0x7f0d00b5
-			public const int mr_chooser_route_name = 2131558581;
-			
-			// aapt resource value: 0x7f0d00b2
-			public const int mr_chooser_title = 2131558578;
-			
-			// aapt resource value: 0x7f0d00bb
-			public const int mr_close = 2131558587;
-			
-			// aapt resource value: 0x7f0d00c1
-			public const int mr_control_divider = 2131558593;
-			
-			// aapt resource value: 0x7f0d00c7
-			public const int mr_control_playback_ctrl = 2131558599;
-			
-			// aapt resource value: 0x7f0d00ca
-			public const int mr_control_subtitle = 2131558602;
-			
-			// aapt resource value: 0x7f0d00c9
-			public const int mr_control_title = 2131558601;
-			
-			// aapt resource value: 0x7f0d00c8
-			public const int mr_control_title_container = 2131558600;
-			
-			// aapt resource value: 0x7f0d00bc
-			public const int mr_custom_control = 2131558588;
-			
-			// aapt resource value: 0x7f0d00bd
-			public const int mr_default_control = 2131558589;
-			
-			// aapt resource value: 0x7f0d00b8
-			public const int mr_dialog_area = 2131558584;
+			public const int mr_chooser_list = 2131558580;
 			
 			// aapt resource value: 0x7f0d00b7
-			public const int mr_expandable_area = 2131558583;
+			public const int mr_chooser_route_desc = 2131558583;
 			
-			// aapt resource value: 0x7f0d00cb
-			public const int mr_group_expand_collapse = 2131558603;
+			// aapt resource value: 0x7f0d00b5
+			public const int mr_chooser_route_icon = 2131558581;
 			
-			// aapt resource value: 0x7f0d00bf
-			public const int mr_media_main_control = 2131558591;
+			// aapt resource value: 0x7f0d00b6
+			public const int mr_chooser_route_name = 2131558582;
 			
-			// aapt resource value: 0x7f0d00ba
-			public const int mr_name = 2131558586;
+			// aapt resource value: 0x7f0d00b3
+			public const int mr_chooser_title = 2131558579;
 			
-			// aapt resource value: 0x7f0d00c0
-			public const int mr_playback_control = 2131558592;
-			
-			// aapt resource value: 0x7f0d00b9
-			public const int mr_title_bar = 2131558585;
+			// aapt resource value: 0x7f0d00bc
+			public const int mr_close = 2131558588;
 			
 			// aapt resource value: 0x7f0d00c2
-			public const int mr_volume_control = 2131558594;
+			public const int mr_control_divider = 2131558594;
+			
+			// aapt resource value: 0x7f0d00c8
+			public const int mr_control_playback_ctrl = 2131558600;
+			
+			// aapt resource value: 0x7f0d00cb
+			public const int mr_control_subtitle = 2131558603;
+			
+			// aapt resource value: 0x7f0d00ca
+			public const int mr_control_title = 2131558602;
+			
+			// aapt resource value: 0x7f0d00c9
+			public const int mr_control_title_container = 2131558601;
+			
+			// aapt resource value: 0x7f0d00bd
+			public const int mr_custom_control = 2131558589;
+			
+			// aapt resource value: 0x7f0d00be
+			public const int mr_default_control = 2131558590;
+			
+			// aapt resource value: 0x7f0d00b9
+			public const int mr_dialog_area = 2131558585;
+			
+			// aapt resource value: 0x7f0d00b8
+			public const int mr_expandable_area = 2131558584;
+			
+			// aapt resource value: 0x7f0d00cc
+			public const int mr_group_expand_collapse = 2131558604;
+			
+			// aapt resource value: 0x7f0d00c0
+			public const int mr_media_main_control = 2131558592;
+			
+			// aapt resource value: 0x7f0d00bb
+			public const int mr_name = 2131558587;
+			
+			// aapt resource value: 0x7f0d00c1
+			public const int mr_playback_control = 2131558593;
+			
+			// aapt resource value: 0x7f0d00ba
+			public const int mr_title_bar = 2131558586;
 			
 			// aapt resource value: 0x7f0d00c3
-			public const int mr_volume_group_list = 2131558595;
+			public const int mr_volume_control = 2131558595;
 			
-			// aapt resource value: 0x7f0d00c5
-			public const int mr_volume_item_icon = 2131558597;
+			// aapt resource value: 0x7f0d00c4
+			public const int mr_volume_group_list = 2131558596;
 			
 			// aapt resource value: 0x7f0d00c6
-			public const int mr_volume_slider = 2131558598;
+			public const int mr_volume_item_icon = 2131558598;
+			
+			// aapt resource value: 0x7f0d00c7
+			public const int mr_volume_slider = 2131558599;
 			
 			// aapt resource value: 0x7f0d0028
 			public const int multiply = 2131558440;
@@ -3483,14 +3483,14 @@ namespace ASCIIPoker
 			// aapt resource value: 0x7f0d001e
 			public const int normal = 2131558430;
 			
-			// aapt resource value: 0x7f0d00db
-			public const int notification_background = 2131558619;
+			// aapt resource value: 0x7f0d00dc
+			public const int notification_background = 2131558620;
+			
+			// aapt resource value: 0x7f0d00d6
+			public const int notification_main_column = 2131558614;
 			
 			// aapt resource value: 0x7f0d00d5
-			public const int notification_main_column = 2131558613;
-			
-			// aapt resource value: 0x7f0d00d4
-			public const int notification_main_column_container = 2131558612;
+			public const int notification_main_column_container = 2131558613;
 			
 			// aapt resource value: 0x7f0d004c
 			public const int parallax = 2131558476;
@@ -3516,11 +3516,11 @@ namespace ASCIIPoker
 			// aapt resource value: 0x7f0d004a
 			public const int right = 2131558474;
 			
-			// aapt resource value: 0x7f0d00da
-			public const int right_icon = 2131558618;
+			// aapt resource value: 0x7f0d00db
+			public const int right_icon = 2131558619;
 			
-			// aapt resource value: 0x7f0d00d6
-			public const int right_side = 2131558614;
+			// aapt resource value: 0x7f0d00d7
+			public const int right_side = 2131558615;
 			
 			// aapt resource value: 0x7f0d000c
 			public const int save_image_matrix = 2131558412;
@@ -3624,8 +3624,8 @@ namespace ASCIIPoker
 			// aapt resource value: 0x7f0d004b
 			public const int start = 2131558475;
 			
-			// aapt resource value: 0x7f0d00d1
-			public const int status_bar_latest_event_content = 2131558609;
+			// aapt resource value: 0x7f0d00d2
+			public const int status_bar_latest_event_content = 2131558610;
 			
 			// aapt resource value: 0x7f0d0076
 			public const int submenuarrow = 2131558518;
@@ -3660,8 +3660,8 @@ namespace ASCIIPoker
 			// aapt resource value: 0x7f0d0015
 			public const int textinput_error = 2131558421;
 			
-			// aapt resource value: 0x7f0d00d7
-			public const int time = 2131558615;
+			// aapt resource value: 0x7f0d00d8
+			public const int time = 2131558616;
 			
 			// aapt resource value: 0x7f0d001c
 			public const int title = 2131558428;
@@ -3672,8 +3672,11 @@ namespace ASCIIPoker
 			// aapt resource value: 0x7f0d006f
 			public const int title_template = 2131558511;
 			
-			// aapt resource value: 0x7f0d00ab
-			public const int toolbar1 = 2131558571;
+			// aapt resource value: 0x7f0d00ac
+			public const int toolbar1 = 2131558572;
+			
+			// aapt resource value: 0x7f0d009a
+			public const int toolbarAds = 2131558554;
 			
 			// aapt resource value: 0x7f0d003e
 			public const int top = 2131558462;
@@ -3711,11 +3714,11 @@ namespace ASCIIPoker
 			// aapt resource value: 0x7f0d0016
 			public const int view_offset_helper = 2131558422;
 			
-			// aapt resource value: 0x7f0d00e3
-			public const int visible = 2131558627;
+			// aapt resource value: 0x7f0d00e4
+			public const int visible = 2131558628;
 			
-			// aapt resource value: 0x7f0d00c4
-			public const int volume_item_container = 2131558596;
+			// aapt resource value: 0x7f0d00c5
+			public const int volume_item_container = 2131558597;
 			
 			// aapt resource value: 0x7f0d003c
 			public const int withText = 2131558460;
