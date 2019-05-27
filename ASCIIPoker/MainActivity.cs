@@ -110,7 +110,7 @@ namespace ASCIIPoker
                 var Version = AppInfo.VersionString;
                 Android.App.AlertDialog.Builder builder = new Android.App.AlertDialog.Builder(this);
                 builder.SetTitle("About ASCIIPoker");
-                builder.SetMessage(Version + (Char)10 + "Created by Alex Moir" + (Char)10 + "AlexRMoir@Gmail.com" + (Char)10 + (Char)10 + "ASCII American Standard Code for Information Interchange.");
+                builder.SetMessage(Version + (Char)10 + "Created by Alex Moir" + (Char)10 + "Alex@Moir.pw" + (Char)10 + (Char)10 + "ASCII American Standard Code for Information Interchange.");
                 Android.App.AlertDialog dialog = builder.Create();
                 dialog.Show();
             }
@@ -251,7 +251,7 @@ namespace ASCIIPoker
             int CardWidth = (int)(metric.WidthPixels / 5);
             int ButtonWidth = (int)(metric.WidthPixels / 6);
             int HandWidth = (int)(metric.WidthPixels / 1);
-            int Height = (int)(metric.HeightPixels / 7.5);
+            int Height = (int)(metric.HeightPixels / 7.4);
             
             Card1.LayoutParameters.Width = CardWidth;
             Card2.LayoutParameters.Width = CardWidth;
@@ -296,10 +296,6 @@ namespace ASCIIPoker
             fpc = Math.Round(fpc * 100) / 100;
             int SizeText = Convert.ToInt32(fpc);
             SizeText = 38 - SizeText;
-            if (SizeText < 18)
-            {
-                SizeText = 18;
-            }
 
             Card1.TextSize = SizeText;
             Card2.TextSize = SizeText;
