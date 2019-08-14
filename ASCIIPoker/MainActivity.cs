@@ -128,13 +128,13 @@ namespace ASCIIPoker
                 if (Sound == false)
                 {
                     Sound = true;
-
+                    Preferences.Set("Sound", Sound);
                     Toast.MakeText(this, "Sound: ON", ToastLength.Short).Show();
                 }
                 else
                 {
                     Sound = false;
-
+                    Preferences.Set("Sound", Sound);
                     Toast.MakeText(this, "Sound: OFF", ToastLength.Short).Show();
                 }
             }
@@ -251,7 +251,7 @@ namespace ASCIIPoker
             int CardWidth = (int)(metric.WidthPixels / 5);
             int ButtonWidth = (int)(metric.WidthPixels / 6);
             int HandWidth = (int)(metric.WidthPixels / 1);
-            int Height = (int)(metric.HeightPixels / 7.4);
+            int Height = (int)(metric.HeightPixels / 8);
             
             Card1.LayoutParameters.Width = CardWidth;
             Card2.LayoutParameters.Width = CardWidth;
@@ -289,13 +289,12 @@ namespace ASCIIPoker
 
             //SizeText
             double ww = WidthFull;
-            double maxW = 2960;
+            double maxW = 3000;
             ww = Math.Min(ww, maxW);
             double fw = ww * (10 / maxW);
-            double fpc = fw * 100 / 20;
+            double fpc = fw * 100 / ((int)metric.DensityDpi / 10);
             fpc = Math.Round(fpc * 100) / 100;
-            int SizeText = Convert.ToInt32(fpc);
-            SizeText = 38 - SizeText;
+            int SizeText = (int)fpc * (int)metric.Density;
 
             Card1.TextSize = SizeText;
             Card2.TextSize = SizeText;
@@ -360,22 +359,12 @@ namespace ASCIIPoker
                     Money = 1000;
                 }
 
+                //Preferences
+                Preferences.Set("Money", Money);
+                Sound = Preferences.Get("Sound", true);
+
                 //Get Username
-                //AccountManager manager = AccountManager.Get(this);
-                //Account[] accounts = manager.GetAccountsByType("com.google");
-                string Username = "";
-                //if (accounts.Length > 0)
-                //{
-                //    string account = accounts[0].ToString();
-                //    string[] email = account.Split('@');
-                //    string[] user = email[0].Split('=');
-                //    Username = user[1];
-                //}
-                //else
-                //{
-                //    Username = System.Environment.UserName;
-                //}
-                Username = "Your";//Username.ToUpper() + "'S";
+                string Username = "Your";
 
                 //Button Status
                 Deal.Enabled = true;
@@ -1973,14 +1962,19 @@ namespace ASCIIPoker
         public static int NextRandom(int min, int max)
         {
 
-            int Seed = 0;
+            String SeedString = "";
 
-            using (RNGCryptoServiceProvider rng = new RNGCryptoServiceProvider())
-            {
-                byte[] Number = new byte[sizeof(Int64)];
-                rng.GetBytes(Number);
-                Seed = BitConverter.ToInt32(Number, 0);
-            }
+            RNGCryptoServiceProvider Rand = new RNGCryptoServiceProvider();
+
+            Byte[] Number = new Byte[sizeof(long)];
+
+            Rand.GetBytes(Number);
+
+            Rand.Dispose();
+
+            for (int i = 0; i < Number.Length; i++) { SeedString = Number[i] + SeedString; };
+
+            int Seed = (int)Int64.Parse(SeedString.Substring(0, 10));
 
             int Random = new Random(Seed).Next(min, max);
 
