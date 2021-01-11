@@ -7,20 +7,16 @@ using System.Collections.Specialized;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using Android.Content.PM;
-using System.Threading.Tasks;
 using Android.Graphics;
 using System.IO;
 using Android.Views;
-using Android.Accounts;
 using Android.Media;
-using Android.Support.V7.App;
 using System.Globalization;
 using System.Security.Cryptography;
 using Android.Gms.Ads;
-using System.Runtime.Remoting.Contexts;
-using System.ComponentModel;
 using Xamarin.Essentials;
+using Android.Content.Res;
+using Android.Util;
 
 namespace ASCIIPoker
 {
@@ -29,69 +25,58 @@ namespace ASCIIPoker
 
     public class MainActivity : Activity
     {
-        public static List<string> Used = new List<string>();
-        public static List<string> MyHand = new List<string>();
-        public static List<string> ComputerHand = new List<string>();
-        public static long HandValue;
-        public static int Money;
-        public static int Difficulty;
-        public static int Bet;
-        public static string TopD = "";
-        public static string MiddleD = "";
-        public static string BottomD = "";
-        public static string Top1D = "";
-        public static string Middle1D = "";
-        public static string Bottom1D = "";
-        public static string Top2D = "";
-        public static string Middle2D = "";
-        public static string Bottom2D = "";
-        public static string Top3D = "";
-        public static string Middle3D = "";
-        public static string Bottom3D = "";
-        public static string Top4D = "";
-        public static string Middle4D = "";
-        public static string Bottom4D = "";
-        public static string Top5D = "";
-        public static string Middle5D = "";
-        public static string Bottom5D = "";
-        public static string MyDrawStringG = "";
-        public static string DiffSettingStringG = "";
-        public static string BetStringG = "";
-        public static string CardBack = "";
-        public static string V = "\u2551";
-        public static string H = "\u2550";
-        public static string TL = "\u2554";
-        public static string TR = "\u2557";
-        public static string BL = "\u255A";
-        public static string BR = "\u255D";
-        public static string S = "\u2591";
-        public static string AP = "\u00C6\u00DE";
-        public static string Numbers = "";
-        public static bool NewGame = false;
-        public static bool switch1B = false;
-        public static bool switch2B = false;
-        public static bool switch3B = false;
-        public static bool switch4B = false;
-        public static bool switch5B = false;
-        public static bool Card1B = false;
-        public static bool Card2B = false;
-        public static bool Card3B = false;
-        public static bool Card4B = false;
-        public static bool Card5B = false;
-        public static bool Sound = false;
+        public static List<string> Used { get; set; } = new List<string>();
+        public static List<string> MyHand { get; set; } = new List<string>();
+        public static List<string> ComputerHand { get; set; } = new List<string>();
+        public static long HandValue { get; set; } = 0;
+        public static int Money { get; set; } = 0;
+        public static int Difficulty { get; set; } = 0;
+        public static int Bet { get; set; } = 0;
+        public static string TopD { get; set; } = "";
+        public static string MiddleD { get; set; } = "";
+        public static string BottomD { get; set; } = "";
+        public static string Top1D { get; set; } = "";
+        public static string Middle1D { get; set; } = "";
+        public static string Bottom1D { get; set; } = "";
+        public static string Top2D { get; set; } = "";
+        public static string Middle2D { get; set; } = "";
+        public static string Bottom2D { get; set; } = "";
+        public static string Top3D { get; set; } = "";
+        public static string Middle3D { get; set; } = "";
+        public static string Bottom3D { get; set; } = "";
+        public static string Top4D { get; set; } = "";
+        public static string Middle4D { get; set; } = "";
+        public static string Bottom4D { get; set; } = "";
+        public static string Top5D { get; set; } = "";
+        public static string Middle5D { get; set; } = "";
+        public static string Bottom5D { get; set; } = "";
+        public static string MyDrawStringG { get; set; } = "";
+        public static string DiffSettingStringG { get; set; } = "";
+        public static string BetStringG { get; set; } = "";
+        public static string CardBack { get; set; } = "";
+        public static string V { get; set; } = "\u2551";
+        public static string H { get; set; } = "\u2550";
+        public static string TL { get; set; } = "\u2554";
+        public static string TR { get; set; } = "\u2557";
+        public static string BL { get; set; } = "\u255A";
+        public static string BR { get; set; } = "\u255D";
+        public static string S { get; set; } = "\u2591";
+        public static string AP { get; set; } = "\u00C6\u00DE";
+        public static string Numbers { get; set; } = "";
+        public static bool NewGame { get; set; } = false;
+        public static bool switch1B { get; set; } = false;
+        public static bool switch2B { get; set; } = false;
+        public static bool switch3B { get; set; } = false;
+        public static bool switch4B { get; set; } = false;
+        public static bool switch5B { get; set; } = false;
+        public static bool Card1B { get; set; } = false;
+        public static bool Card2B { get; set; } = false;
+        public static bool Card3B { get; set; } = false;
+        public static bool Card4B { get; set; } = false;
+        public static bool Card5B { get; set; } = false;
+        public static bool Sound { get; set; } = false;
 
-        Xamarin.Forms.NavigationPage navPage = new Xamarin.Forms.NavigationPage
-        {
-            BarBackgroundColor = Xamarin.Forms.Color.Black,
-            BarTextColor = Xamarin.Forms.Color.Black,
-        };
 
-        //Top Menu
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="menu"></param>
-        /// <returns></returns>
         public override bool OnCreateOptionsMenu(IMenu menu)
         {
             MenuInflater.Inflate(Resource.Layout.top_menus, menu);
@@ -147,13 +132,29 @@ namespace ASCIIPoker
             return base.OnOptionsItemSelected(item);
         }
 
+        private void FontScale()
+        {
+            Configuration configuration = Resources.Configuration;
+            var DisplayMetrics = Resources.DisplayMetrics;
+            configuration.FontScale = (float)1;
+            var DPI = (int)DisplayMetrics.Xdpi;
+            if (DPI >= 500) { configuration.FontScale = (float)0.66; }
+            DisplayMetrics metrics = new DisplayMetrics();
+            WindowManager.DefaultDisplay.GetMetrics(metrics);
+            metrics.ScaledDensity = configuration.FontScale * metrics.Density;
+            BaseContext.ApplicationContext.CreateConfigurationContext(configuration); BaseContext.Resources.DisplayMetrics.SetTo(metrics);
+        }
+
         protected override void OnCreate(Bundle savedInstanceState)
         {
 
+            //Create Set View
+            FontScale();
             base.OnCreate(savedInstanceState);
-
-            // Set our view from the "main" layout resource
+            Xamarin.Essentials.Platform.Init(this, savedInstanceState);
+            this.Window.SetFlags(WindowManagerFlags.KeepScreenOn, WindowManagerFlags.KeepScreenOn);
             SetContentView(Resource.Layout.Main);
+
             TextView consoleView = FindViewById<TextView>(Resource.Id.consoleView);
             TextView Trophies = FindViewById<TextView>(Resource.Id.Trophies);
             TextView Card1 = FindViewById<TextView>(Resource.Id.Card1);
@@ -176,6 +177,7 @@ namespace ASCIIPoker
             Toolbar MyCardBar = FindViewById<Toolbar>(Resource.Id.MyCardBar);
             Toolbar CompCardBar = FindViewById<Toolbar>(Resource.Id.CompCardBar);
             Toolbar ButtonTool = FindViewById<Toolbar>(Resource.Id.toolbar1);
+            LinearLayout Layout = FindViewById<LinearLayout>(Resource.Id.linearLayout1);
 
             //Ads
             var id = "";
@@ -208,6 +210,7 @@ namespace ASCIIPoker
             Android.Graphics.Color cOrange = Color.ParseColor("#fb7e00");
             Android.Graphics.Color cGray = Color.ParseColor("#bfbfbf");
             CultureInfo US = new CultureInfo("en-US");
+            Layout.SetBackgroundColor(Android.Graphics.Color.Black);
             consoleView.SetTextColor(cGreen);
             Trophies.SetTextColor(cOrange);
             Card1.SetTextColor(cGreen);
@@ -245,8 +248,17 @@ namespace ASCIIPoker
             BetR2.Typeface = Font;
             Fold.Typeface = Font;
 
+            //SizeText
             var metric = Resources.DisplayMetrics;
             int WidthFull = (int)(metric.WidthPixels);
+            double ww = WidthFull;
+            double maxW = 3000;
+            ww = Math.Min(ww, maxW);
+            double fw = ww * (10 / maxW);
+            double fpc = fw * 100 / ((int)metric.DensityDpi / 10);
+            fpc = Math.Round(fpc * 100) / 100;
+            int SizeText = (int)fpc * (int)metric.Density;
+
             int HeightFull = (int)(metric.HeightPixels);
             int CardWidth = (int)(metric.WidthPixels / 5);
             int ButtonWidth = (int)(metric.WidthPixels / 6);
@@ -286,15 +298,6 @@ namespace ASCIIPoker
             BetR2.LayoutParameters.Height = (Height / 2);
             Fold.LayoutParameters.Height = (Height / 2);
             BetSpinner.LayoutParameters.Height = (Height / 4);
-
-            //SizeText
-            double ww = WidthFull;
-            double maxW = 3000;
-            ww = Math.Min(ww, maxW);
-            double fw = ww * (10 / maxW);
-            double fpc = fw * 100 / ((int)metric.DensityDpi / 10);
-            fpc = Math.Round(fpc * 100) / 100;
-            int SizeText = (int)fpc * (int)metric.Density;
 
             Card1.TextSize = SizeText;
             Card2.TextSize = SizeText;
@@ -1732,31 +1735,31 @@ namespace ASCIIPoker
 
             //Check Pairs, Three and Four of a kind
             if (C2 > 1)
-            { if (C2 == 2) { HandName = " Pair of 2s" + HandName; Bonus = 200000000000; } if (C2 == 3) { HandName = " Three of a Kind 2s" + HandName; Bonus = 20000000000000; } if (C2 == 4) { HandName = HandName + " Four of a Kind 2s"; } }
+            { if (C2 == 2) { HandName = " Pair of 2s" + HandName; Bonus = Bonus + 200000000000; } if (C2 == 3) { HandName = " Three of a Kind 2s" + HandName; Bonus = Bonus + 20000000000000; } if (C2 == 4) { HandName = HandName + " Four of a Kind 2s"; } }
             if (C3 > 1)
-            { if (C3 == 2) { HandName = " Pair of 3s" + HandName; Bonus = 200500000000; } if (C3 == 3) { HandName = " Three of a Kind 3s" + HandName; Bonus = 20050000000000; } if (C3 == 4) { HandName = HandName + " Four of a Kind 3s"; } }
+            { if (C3 == 2) { HandName = " Pair of 3s" + HandName; Bonus = Bonus + 200500000000; } if (C3 == 3) { HandName = " Three of a Kind 3s" + HandName; Bonus = Bonus + 20050000000000; } if (C3 == 4) { HandName = HandName + " Four of a Kind 3s"; } }
             if (C4 > 1)
-            { if (C4 == 2) { HandName = " Pair of 4s" + HandName; Bonus = 201000000000; } if (C4 == 3) { HandName = " Three of a Kind 4s" + HandName; Bonus = 20100000000000; } if (C4 == 4) { HandName = HandName + " Four of a Kind 4s"; } }
+            { if (C4 == 2) { HandName = " Pair of 4s" + HandName; Bonus = Bonus + 201000000000; } if (C4 == 3) { HandName = " Three of a Kind 4s" + HandName; Bonus = Bonus + 20100000000000; } if (C4 == 4) { HandName = HandName + " Four of a Kind 4s"; } }
             if (C5 > 1)
-            { if (C5 == 2) { HandName = " Pair of 5s" + HandName; Bonus = 201500000000; } if (C5 == 3) { HandName = " Three of a Kind 5s" + HandName; Bonus = 20150000000000; } if (C5 == 4) { HandName = HandName + " Four of a Kind 5s"; } }
+            { if (C5 == 2) { HandName = " Pair of 5s" + HandName; Bonus = Bonus + 201500000000; } if (C5 == 3) { HandName = " Three of a Kind 5s" + HandName; Bonus = Bonus + 20150000000000; } if (C5 == 4) { HandName = HandName + " Four of a Kind 5s"; } }
             if (C6 > 1)
-            { if (C6 == 2) { HandName = " Pair of 6s" + HandName; Bonus = 202000000000; } if (C6 == 3) { HandName = " Three of a Kind 6s" + HandName; Bonus = 20200000000000; } if (C6 == 4) { HandName = HandName + " Four of a Kind 6s"; } }
+            { if (C6 == 2) { HandName = " Pair of 6s" + HandName; Bonus = Bonus + 202000000000; } if (C6 == 3) { HandName = " Three of a Kind 6s" + HandName; Bonus = Bonus + 20200000000000; } if (C6 == 4) { HandName = HandName + " Four of a Kind 6s"; } }
             if (C7 > 1)
-            { if (C7 == 2) { HandName = " Pair of 7s" + HandName; Bonus = 202500000000; } if (C7 == 3) { HandName = " Three of a Kind 7s" + HandName; Bonus = 20250000000000; } if (C7 == 4) { HandName = HandName + " Four of a Kind 7s"; } }
+            { if (C7 == 2) { HandName = " Pair of 7s" + HandName; Bonus = Bonus + 202500000000; } if (C7 == 3) { HandName = " Three of a Kind 7s" + HandName; Bonus = Bonus + 20250000000000; } if (C7 == 4) { HandName = HandName + " Four of a Kind 7s"; } }
             if (C8 > 1)
-            { if (C8 == 2) { HandName = " Pair of 8s" + HandName; Bonus = 203000000000; } if (C8 == 3) { HandName = " Three of a Kind 8s" + HandName; Bonus = 20300000000000; } if (C8 == 4) { HandName = HandName + " Four of a Kind 8s"; } }
+            { if (C8 == 2) { HandName = " Pair of 8s" + HandName; Bonus = Bonus + 203000000000; } if (C8 == 3) { HandName = " Three of a Kind 8s" + HandName; Bonus = Bonus + 20300000000000; } if (C8 == 4) { HandName = HandName + " Four of a Kind 8s"; } }
             if (C9 > 1)
-            { if (C9 == 2) { HandName = " Pair of 9s" + HandName; Bonus = 203500000000; } if (C9 == 3) { HandName = " Three of a Kind 9s" + HandName; Bonus = 20350000000000; } if (C9 == 4) { HandName = HandName + " Four of a Kind 9s"; } }
+            { if (C9 == 2) { HandName = " Pair of 9s" + HandName; Bonus = Bonus + 203500000000; } if (C9 == 3) { HandName = " Three of a Kind 9s" + HandName; Bonus = Bonus + 20350000000000; } if (C9 == 4) { HandName = HandName + " Four of a Kind 9s"; } }
             if (CT > 1)
-            { if (CT == 2) { HandName = " Pair of 10s" + HandName; Bonus = 204000000000; } if (CT == 3) { HandName = " Three of a Kind 10s" + HandName; Bonus = 20400000000000; } if (CT == 4) { HandName = HandName + " Four of a Kind 10s"; } }
+            { if (CT == 2) { HandName = " Pair of 10s" + HandName; Bonus = Bonus + 204000000000; } if (CT == 3) { HandName = " Three of a Kind 10s" + HandName; Bonus = Bonus + 20400000000000; } if (CT == 4) { HandName = HandName + " Four of a Kind 10s"; } }
             if (CJ > 1)
-            { if (CJ == 2) { HandName = " Pair of Jacks" + HandName; Bonus = 204500000000; } if (CJ == 3) { HandName = " Three of a Kind Jacks" + HandName; Bonus = 20450000000000; } if (CJ == 4) { HandName = HandName + "Four of a Kind Jacks"; } }
+            { if (CJ == 2) { HandName = " Pair of Jacks" + HandName; Bonus = Bonus + 204500000000; } if (CJ == 3) { HandName = " Three of a Kind Jacks" + HandName; Bonus = Bonus + 20450000000000; } if (CJ == 4) { HandName = HandName + "Four of a Kind Jacks"; } }
             if (CQ > 1)
-            { if (CQ == 2) { HandName = " Pair of Queens" + HandName; Bonus = 205000000000; } if (CQ == 3) { HandName = " Three of a Kind Queens" + HandName; Bonus = 20500000000000; } if (CQ == 4) { HandName = HandName + " Four of a Kind Queens"; } }
+            { if (CQ == 2) { HandName = " Pair of Queens" + HandName; Bonus = Bonus + 205000000000; } if (CQ == 3) { HandName = " Three of a Kind Queens" + HandName; Bonus = Bonus + 20500000000000; } if (CQ == 4) { HandName = HandName + " Four of a Kind Queens"; } }
             if (CK > 1)
-            { if (CK == 2) { HandName = " Pair of Kings" + HandName; Bonus = 205500000000; } if (CK == 3) { HandName = " Three of a Kind Kings" + HandName; Bonus = 20550000000000; } if (CK == 4) { HandName = HandName + " Four of a Kind Kings"; } }
+            { if (CK == 2) { HandName = " Pair of Kings" + HandName; Bonus = Bonus + 205500000000; } if (CK == 3) { HandName = " Three of a Kind Kings" + HandName; Bonus = Bonus + 20550000000000; } if (CK == 4) { HandName = HandName + " Four of a Kind Kings"; } }
             if (CA > 1)
-            { if (CA == 2) { HandName = " Pair of Aces" + HandName; Bonus = 206000000000; } if (CA == 3) { HandName = " Three of a Kind Aces" + HandName; Bonus = 20600000000000; } if (CA == 4) { HandName = HandName + " Four of a Kind Aces"; } }
+            { if (CA == 2) { HandName = " Pair of Aces" + HandName; Bonus = Bonus + 206000000000; } if (CA == 3) { HandName = " Three of a Kind Aces" + HandName; Bonus = Bonus + 20600000000000; } if (CA == 4) { HandName = HandName + " Four of a Kind Aces"; } }
 
             //High Cards
             if (HandName == "")
@@ -1797,7 +1800,7 @@ namespace ASCIIPoker
             int NumOfThreeKind = Regex.Matches(HandName, ThreeKindPattern).Count;
             if (NumOfPairs == 1 && NumOfThreeKind == 1)
             {
-                HandName = " Full House," + HandName; HandValue = HandValue + 700000000000000000;
+                HandName = " Full House," + HandName; HandValue = HandValue + 700000000000000000 + Bonus;
             }
 
             //Four of a kind
@@ -1808,17 +1811,21 @@ namespace ASCIIPoker
                 HandValue = HandValue + 800000000000000000 + Bonus;
             }
 
+            //Check for Straight
+            string Stright = Convert.ToString(CA) + Convert.ToString(CK) + Convert.ToString(CQ) + Convert.ToString(CJ) + Convert.ToString(CT) + Convert.ToString(C9) + Convert.ToString(C8) + Convert.ToString(C7) + Convert.ToString(C6) + Convert.ToString(C5) + Convert.ToString(C4) + Convert.ToString(C3) + Convert.ToString(C2) + Convert.ToString(CA) + "00000";
+            bool IsStright = Stright.Contains("11111");
+            if (IsStright == true)
+            {
+                HandName = HandName + " Straight"; HandValue = HandValue = HandValue + 500000000000000000 + Bonus;
+            }
+
             //Check for Flush
             if (CC == 5 || CD == 5 || CH == 5 || CS == 5)
             { IsFlush = true; }
             if (IsFlush == true)
-            { HandName = HandName + " Flush"; HandValue = HandValue + 600000000000000000; }
-
-            //Check for Stright
-            string Stright = Convert.ToString(CA) + Convert.ToString(CK) + Convert.ToString(CQ) + Convert.ToString(CJ) + Convert.ToString(CT) + Convert.ToString(C9) + Convert.ToString(C8) + Convert.ToString(C7) + Convert.ToString(C6) + Convert.ToString(C5) + Convert.ToString(C4) + Convert.ToString(C3) + Convert.ToString(C2) + Convert.ToString(CA) + "00000";
-            bool IsStright = Stright.Contains("11111");
-            if (IsStright == true)
-            { HandName = HandName + " Stright"; HandValue = HandValue = HandValue + 500000000000000000; }
+            {
+                HandName = HandName + " Flush"; HandValue = HandValue + 600000000000000000 + Bonus;
+            }
 
             // Three of a Kind
             if (NumOfThreeKind == 1 && NumOfPairs == 0)
@@ -1836,6 +1843,13 @@ namespace ASCIIPoker
             if (NumOfPairs == 1 && NumOfThreeKind == 0)
             {
                 HandValue = HandValue + 200000000000000000 + Bonus;
+            }
+
+            //Royal Flush
+            HandName = HandName.Trim();
+            if (HandName == "Ace High Straight Flush")
+            {
+                HandName = "Royal Flush";
             }
 
             HandName = HandName.Trim();
