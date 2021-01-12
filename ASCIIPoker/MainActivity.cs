@@ -21,7 +21,7 @@ using Android.Util;
 namespace ASCIIPoker
 {
 
-    [Activity(Label = "ASCIIPoker", MainLauncher = true, Icon = "@drawable/ic_launcher", ConfigurationChanges = Android.Content.PM.ConfigChanges.Orientation | Android.Content.PM.ConfigChanges.ScreenSize, ParentActivity = typeof(MainActivity))]
+    [Activity(Label = "ASCIIPoker", MainLauncher = true, ConfigurationChanges = Android.Content.PM.ConfigChanges.Orientation | Android.Content.PM.ConfigChanges.ScreenSize, ParentActivity = typeof(MainActivity))]
 
     public class MainActivity : Activity
     {
@@ -86,8 +86,7 @@ namespace ASCIIPoker
 
         public override bool OnOptionsItemSelected(IMenuItem item)
         {
-            //Toast.MakeText(this, "Action selected: " + item.TitleFormatted,
-            //  ToastLength.Short).Show();
+   
             string MenuItem = item.ToString();
 
             if (MenuItem == "About")
