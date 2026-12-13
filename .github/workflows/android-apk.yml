@@ -5,9 +5,14 @@ on:
     paths:
       - 'ASCIIPoker.Android/**'
       - '.github/workflows/android-apk.yml'
+      - '.github/scripts/publish-android-release.sh'
+      - 'global.json'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: asciipoker-android-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -37,11 +42,33 @@ jobs:
           mkdir -p dist
           apk=$(find ASCIIPoker.Android/bin/Release -name '*-Signed.apk' -print -quit)
           test -n "$apk"
-          cp "$apk" dist/ASCIIPoker-2.2.1.apk
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose dist/ASCIIPoker-2.2.1.apk
-          (cd dist && sha256sum ASCIIPoker-2.2.1.apk > SHA256SUMS)
+          cp "$apk" dist/ASCIIPoker.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose dist/ASCIIPoker.apk
+          (cd dist && sha256sum ASCIIPoker.apk > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: ASCIIPoker-Android-APK
           path: dist/
           if-no-files-found: error
+
+  rolling-release:
+    name: Publish GitHub Release (latest)
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ASCIIPoker-Android-APK
+          path: publish
+      - name: Verify and publish replacement release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/publish-android-release.sh

@@ -9,8 +9,7 @@ Android shared preferences. No network permissions are requested.
 - Android 6.0+ (API 23), target Android 16 (API 36).
 - ARM64 APK, version 2.2.1 (56).
 - Package ID: com.asciipoker.asciipoker.
-- Open Actions > Android APK > latest successful run > ASCIIPoker-Android-APK;
-  extract the ZIP and sideload the APK.
+- Download `ASCIIPoker.apk` from [the latest GitHub release](https://github.com/ARMoir/ASCIIPoker/releases/latest) (sign in if required). The Actions artifact ZIP remains available as a fallback.
 - CI uses a debug signing key for testing. It is not a durable release key;
   uninstall an older differently signed build before installing (this erases
   its local game data). For future releases use a dedicated signing key stored
@@ -24,3 +23,13 @@ deal/bet/draw/fold, preferences and balance persistence).
 ## 2.2.1 layout update
 
 Replace display-height allocations with measured-width/height font fitting, equal-weight card rows, intrinsic text heights and a scrollable game area. Betting and action controls stay visible below the game content. The layout recalculates when window size changes. Device validation is still required.
+
+## Rolling GitHub releases
+
+Each successful master build publishes a new release using a stable asset name
+(`ASCIIPoker.apk`) and `SHA256SUMS`. CI stages a draft, verifies both uploaded
+assets byte-for-byte, publishes it as latest, verifies the download, then
+prunes only previous automated `asciipoker-build-*` releases and their tags.
+Manual releases and historical source/APK files are retained. The repository
+is private, so downloads require authorized GitHub access. Builds continue
+using CI test signing; a persistent signing key is needed for seamless updates.
