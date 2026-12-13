@@ -1,184 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-      android:fitsSystemWindows="true"
-      android:fillViewport="true"
-      xmlns:android="http://schemas.android.com/apk/res/android"
-      android:id="@+id/scroll" 
-      android:layout_width="match_parent"
-      android:layout_height="match_parent"
-	  android:theme="@android:style/Theme.Material">
-	<LinearLayout
-		xmlns:android="http://schemas.android.com/apk/res/android"
-		xmlns:ads="http://schemas.android.com/tools"
-		android:orientation="vertical"
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		android:id="@+id/linearLayout1">
-		<TextView
-			android:text="Text"
-			android:layout_width="match_parent"
-			android:layout_height="30.5dp"
-			android:id="@+id/Trophies"
-			android:textSize="25dp" />
-		
-		<Toolbar android:contentInsetStart="0dp" android:contentInsetEnd="0dp" android:contentInsetLeft="0dp" android:contentInsetRight="0dp"
-			android:layout_width="match_parent"
-			android:layout_height="100.0dp"
-			android:id="@+id/MyCardBar">
-			<TextView
-				android:text="Text"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:id="@+id/Card1"
-				android:layout_marginRight="0dp"
-				android:clickable="true"
-				android:textSize="25dp" />
-			<TextView
-				android:text="Text"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:id="@+id/Card2"
-				android:textSize="25dp"
-				android:clickable="true" />
-			<TextView
-				android:text="Text"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:id="@+id/Card3"
-				android:textSize="25dp"
-				android:clickable="true" />
-			<TextView
-				android:text="Text"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:id="@+id/Card4"
-				android:textSize="25dp"
-				android:clickable="true" />
-			<TextView
-				android:text="Text"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:id="@+id/Card5"
-				android:textSize="25dp"
-				android:clickable="true" />
-		</Toolbar>
-		<TextView
-			android:layout_width="match_parent"
-			android:layout_height="55.5dp"
-			android:id="@+id/consoleView"
-			android:layout_marginBottom="0.5dp"
-			android:layout_marginTop="0.0dp"
-			android:isScrollContainer="true"
-			android:keepScreenOn="true"
-			android:nestedScrollingEnabled="true"
-			android:scrollbars="vertical"
-			android:scrollbarStyle="outsideOverlay"
-			android:typeface="monospace"
-			android:scrollHorizontally="true"
-			android:layout_marginLeft="0.0dp"
-			android:textSize="25dp" />
-		<Toolbar android:contentInsetStart="0dp" android:contentInsetEnd="0dp" android:contentInsetLeft="0dp" android:contentInsetRight="0dp"
-			android:layout_width="match_parent"
-			android:layout_height="100.5dp"
-			android:id="@+id/CompCardBar">
-			<TextView
-				android:text="Text"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:id="@+id/CCard1"
-				android:layout_marginRight="0dp"
-				android:clickable="true"
-				android:textSize="25dp" />
-			<TextView
-				android:text="Text"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:id="@+id/CCard2"
-				android:textSize="25dp"
-				android:clickable="true" />
-			<TextView
-				android:text="Text"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:id="@+id/CCard3"
-				android:textSize="25dp"
-				android:clickable="true" />
-			<TextView
-				android:text="Text"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:id="@+id/CCard4"
-				android:textSize="25dp"
-				android:clickable="true" />
-			<TextView
-				android:text="Text"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:id="@+id/CCard5"
-				android:textSize="25dp"
-				android:clickable="true" />
-		</Toolbar>
-		<TextView
-			android:text="Bottomtext"
-			android:layout_width="match_parent"
-			android:layout_height="110.0dp"
-			android:id="@+id/Bottomtext"
-			android:textSize="25dp" />
-		<Spinner
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:id="@+id/BetSpinner"
-			android:backgroundTint="#00fb00"
-			android:foregroundTint="#ff00fb00" />
-		<Toolbar android:contentInsetStart="0dp" android:contentInsetEnd="0dp" android:contentInsetLeft="0dp" android:contentInsetRight="0dp"
-			android:layout_height="match_parent"
-			android:id="@+id/toolbar1"
-			android:layout_marginRight="0.0dp"
-			android:layout_marginLeft="0.0dp"
-			android:layout_width="match_parent">
-			<Button
-				android:text="Deal"
-				android:layout_width="70dp"
-				android:layout_height="70dp"
-				android:id="@+id/Deal"
-				android:layout_marginRight="0.0dp"
-				android:layout_marginLeft="0.0dp"
-				android:textSize="20dp"
-                android:gravity="center"/>
-			<Button
-				android:text="Bet1"
-				android:layout_width="70dp"
-				android:layout_height="70dp"
-				android:id="@+id/BetR1"
-				android:layout_marginLeft="0.0dp"
-				android:layout_marginRight="0.0dp"
-				android:textSize="20dp"
-                android:gravity="center"/>
-			<Button
-				android:text="Draw"
-				android:layout_width="70dp"
-				android:layout_height="70dp"
-				android:id="@+id/Draw"
-				android:layout_marginRight="0.0dp"
-				android:textSize="20dp"
-                android:gravity="center"/>
-			<Button
-				android:text="Bet2"
-				android:layout_width="70dp"
-				android:layout_height="70dp"
-				android:id="@+id/BetR2"
-				android:textSize="20dp"
-				android:layout_marginRight="0.0dp"
-                android:gravity="center"/>
-			<Button
-				android:text="Fold"
-				android:layout_width="70dp"
-				android:layout_height="70dp"
-				android:id="@+id/Fold"
-				android:textSize="20dp"
-                android:gravity="center"/>
-		    </Toolbar>
-		    
-            
-	    </LinearLayout>
-	</ScrollView>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/gameRoot" android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:background="#000000"
+    android:fitsSystemWindows="true" android:paddingStart="4dp" android:paddingEnd="4dp">
+  <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="0dp"
+      android:layout_weight="1" android:fillViewport="false">
+    <LinearLayout android:id="@+id/linearLayout1" android:orientation="vertical"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+      <TextView android:id="@+id/Trophies" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:textSize="16sp" />
+      <LinearLayout android:id="@+id/MyCardBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/Card1" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false"
+            android:clickable="true" android:textSize="16sp" />
+        <TextView android:id="@+id/Card2" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false"
+            android:clickable="true" android:textSize="16sp" />
+        <TextView android:id="@+id/Card3" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false"
+            android:clickable="true" android:textSize="16sp" />
+        <TextView android:id="@+id/Card4" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false"
+            android:clickable="true" android:textSize="16sp" />
+        <TextView android:id="@+id/Card5" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false"
+            android:clickable="true" android:textSize="16sp" />
+      </LinearLayout>
+      <TextView android:id="@+id/consoleView" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:textSize="16sp" />
+      <LinearLayout android:id="@+id/CompCardBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/CCard1" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false"
+            android:clickable="true" android:textSize="16sp" />
+        <TextView android:id="@+id/CCard2" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false"
+            android:clickable="true" android:textSize="16sp" />
+        <TextView android:id="@+id/CCard3" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false"
+            android:clickable="true" android:textSize="16sp" />
+        <TextView android:id="@+id/CCard4" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false"
+            android:clickable="true" android:textSize="16sp" />
+        <TextView android:id="@+id/CCard5" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:gravity="center" android:includeFontPadding="false"
+            android:clickable="true" android:textSize="16sp" />
+      </LinearLayout>
+      <TextView android:id="@+id/Bottomtext" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:textSize="16sp" />
+    </LinearLayout>
+  </ScrollView>
+  <Spinner android:id="@+id/BetSpinner" android:layout_width="match_parent" android:layout_height="48dp"
+      android:backgroundTint="#00fb00" android:foregroundTint="#00fb00" />
+  <LinearLayout android:id="@+id/toolbar1" android:orientation="horizontal" android:layout_width="match_parent"
+      android:layout_height="52dp">
+      <Button android:id="@+id/Deal" android:text="Deal" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:minWidth="0dp" android:minHeight="0dp" android:padding="0dp" android:gravity="center" android:singleLine="true" android:includeFontPadding="false" android:textSize="14sp" />
+      <Button android:id="@+id/BetR1" android:text="Bet1" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:minWidth="0dp" android:minHeight="0dp" android:padding="0dp" android:gravity="center" android:singleLine="true" android:includeFontPadding="false" android:textSize="14sp" />
+      <Button android:id="@+id/Draw" android:text="Draw" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:minWidth="0dp" android:minHeight="0dp" android:padding="0dp" android:gravity="center" android:singleLine="true" android:includeFontPadding="false" android:textSize="14sp" />
+      <Button android:id="@+id/BetR2" android:text="Bet2" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:minWidth="0dp" android:minHeight="0dp" android:padding="0dp" android:gravity="center" android:singleLine="true" android:includeFontPadding="false" android:textSize="14sp" />
+      <Button android:id="@+id/Fold" android:text="Fold" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:minWidth="0dp" android:minHeight="0dp" android:padding="0dp" android:gravity="center" android:singleLine="true" android:includeFontPadding="false" android:textSize="14sp" />
+  </LinearLayout>
+</LinearLayout>

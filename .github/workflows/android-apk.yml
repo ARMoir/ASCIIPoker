@@ -37,9 +37,9 @@ jobs:
           mkdir -p dist
           apk=$(find ASCIIPoker.Android/bin/Release -name '*-Signed.apk' -print -quit)
           test -n "$apk"
-          cp "$apk" dist/ASCIIPoker-2.2.0.apk
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose dist/ASCIIPoker-2.2.0.apk
-          (cd dist && sha256sum ASCIIPoker-2.2.0.apk > SHA256SUMS)
+          cp "$apk" dist/ASCIIPoker-2.2.1.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose dist/ASCIIPoker-2.2.1.apk
+          (cd dist && sha256sum ASCIIPoker-2.2.1.apk > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: ASCIIPoker-Android-APK

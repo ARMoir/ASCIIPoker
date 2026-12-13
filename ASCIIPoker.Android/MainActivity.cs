@@ -159,9 +159,9 @@ namespace ASCIIPoker
             Button BetR2 = FindViewById<Button>(Resource.Id.BetR2);
             Button Fold = FindViewById<Button>(Resource.Id.Fold);
             Spinner BetSpinner = FindViewById<Spinner>(Resource.Id.BetSpinner);
-            Toolbar MyCardBar = FindViewById<Toolbar>(Resource.Id.MyCardBar);
-            Toolbar CompCardBar = FindViewById<Toolbar>(Resource.Id.CompCardBar);
-            Toolbar ButtonTool = FindViewById<Toolbar>(Resource.Id.toolbar1);
+            LinearLayout MyCardBar = FindViewById<LinearLayout>(Resource.Id.MyCardBar);
+            LinearLayout CompCardBar = FindViewById<LinearLayout>(Resource.Id.CompCardBar);
+            LinearLayout ButtonTool = FindViewById<LinearLayout>(Resource.Id.toolbar1);
             LinearLayout Layout = FindViewById<LinearLayout>(Resource.Id.linearLayout1);
 
             //Set Sound
@@ -218,71 +218,57 @@ namespace ASCIIPoker
             BetR2.Typeface = Font;
             Fold.Typeface = Font;
 
-            //SizeText
-            var metric = Resources.DisplayMetrics;
-            int WidthFull = (int)(metric.WidthPixels);
-            using var paint = new Paint { TextSize = 100f };
-            paint.SetTypeface(Font);
-            float SizeText = Math.Max(1f, (WidthFull / 5f - 4f) * 100f / paint.MeasureText(" ╔════╗ "));
+            // Fit the original monospace graphics to the measured content area,
+            // not the physical display (which includes system and action bars).
+            var root = FindViewById<LinearLayout>(Resource.Id.gameRoot);
+            var cards = new TextView[] { Card1, Card2, Card3, Card4, Card5,
+                CCard1, CCard2, CCard3, CCard4, CCard5 };
+            var buttons = new Button[] { Deal, BetR1, Draw, BetR2, Fold };
+            var messages = new TextView[] { Trophies, consoleView, Bottomtext };
+            int lastWidth = 0, lastHeight = 0;
+            void FitGame()
+            {
+                int width = root.Width - root.PaddingLeft - root.PaddingRight;
+                int height = root.Height - root.PaddingTop - root.PaddingBottom;
+                if (width <= 0 || height <= 0 || (width == lastWidth && height == lastHeight))
+                    return;
+                lastWidth = width;
+                lastHeight = height;
+                float density = Resources.DisplayMetrics.Density;
+                using var paint = new Paint { TextSize = 100f };
+                paint.SetTypeface(Font);
+                // Each card can contain eight columns including its spaces.
+                float widthSize = (width / 5f - 2f * density) * 100f /
+                    paint.MeasureText(" ╔════╗ ");
+                // The original game uses up to six lines per hand and
+                // several message lines. Leave room for the fixed controls.
+                float lineHeight = paint.FontSpacing / 100f;
+                float heightSize = Math.Max(12f * density, height - 112f * density) /
+                    (25f * lineHeight);
+                // Small/landscape windows can scroll the play area rather
+                // than shrinking the cards to unreadable sizes.
+                float size = Math.Max(1f, Math.Min(widthSize,
+                    Math.Max(14f * density, heightSize)));
+                foreach (var card in cards)
+                    card.SetTextSize(ComplexUnitType.Px, size);
+                foreach (var message in messages)
+                    message.SetTextSize(ComplexUnitType.Px, size * 0.85f);
+                foreach (var button in buttons)
+                    button.SetTextSize(ComplexUnitType.Px, Math.Min(size * 0.80f, 18f * density));
+                BetSpinner.SetMinimumHeight((int)(48 * density));
+            }
+            root.LayoutChange += (sender, args) => FitGame();
+            root.Post(FitGame);
 
-            int HeightFull = (int)(metric.HeightPixels);
-            int CardWidth = (int)(metric.WidthPixels / 5);
-            int ButtonWidth = (int)(metric.WidthPixels / 5);
-            int HandWidth = (int)(metric.WidthPixels / 1);
-            int Height = Math.Max((int)(metric.HeightPixels / 8), (int)(SizeText * 7));
-            
-            Card1.LayoutParameters.Width = CardWidth;
-            Card2.LayoutParameters.Width = CardWidth;
-            Card3.LayoutParameters.Width = CardWidth;
-            Card4.LayoutParameters.Width = CardWidth;
-            Card5.LayoutParameters.Width = CardWidth;
-            CCard1.LayoutParameters.Width = CardWidth;
-            CCard2.LayoutParameters.Width = CardWidth;
-            CCard3.LayoutParameters.Width = CardWidth;
-            CCard4.LayoutParameters.Width = CardWidth;
-            CCard5.LayoutParameters.Width = CardWidth;
-            consoleView.LayoutParameters.Width = HandWidth;
-            Deal.LayoutParameters.Width = ButtonWidth;
-            BetR1.LayoutParameters.Width = ButtonWidth;
-            Draw.LayoutParameters.Width = ButtonWidth;
-            BetR2.LayoutParameters.Width = ButtonWidth;
-            Fold.LayoutParameters.Width = ButtonWidth;
-            Trophies.LayoutParameters.Height = (Height / 3);
-            Card1.LayoutParameters.Height = Height;
-            Card2.LayoutParameters.Height = Height;
-            Card3.LayoutParameters.Height = Height;
-            Card4.LayoutParameters.Height = Height;
-            Card5.LayoutParameters.Height = Height;
-            CompCardBar.LayoutParameters.Height = Height;
-            MyCardBar.LayoutParameters.Height = Height;
-            ButtonTool.LayoutParameters.Height = Height;
-            consoleView.LayoutParameters.Height = Height;
-            Bottomtext.LayoutParameters.Height = Height;
-            Deal.LayoutParameters.Height = (Height / 2);
-            BetR1.LayoutParameters.Height = (Height / 2);
-            Draw.LayoutParameters.Height = (Height / 2);
-            BetR2.LayoutParameters.Height = (Height / 2);
-            Fold.LayoutParameters.Height = (Height / 2);
-            BetSpinner.LayoutParameters.Height = Math.Max((int)(48 * metric.Density), Height / 4);
-
-            Card1.SetTextSize(ComplexUnitType.Px, SizeText);
-            Card2.SetTextSize(ComplexUnitType.Px, SizeText);
-            Card3.SetTextSize(ComplexUnitType.Px, SizeText);
-            Card4.SetTextSize(ComplexUnitType.Px, SizeText);
-            Card5.SetTextSize(ComplexUnitType.Px, SizeText);
-            CCard1.SetTextSize(ComplexUnitType.Px, SizeText);
-            CCard2.SetTextSize(ComplexUnitType.Px, SizeText);
-            CCard3.SetTextSize(ComplexUnitType.Px, SizeText);
-            CCard4.SetTextSize(ComplexUnitType.Px, SizeText);
-            CCard5.SetTextSize(ComplexUnitType.Px, SizeText);
-            Trophies.SetTextSize(ComplexUnitType.Px, SizeText);
-            consoleView.SetTextSize(ComplexUnitType.Px, SizeText);
-            Bottomtext.SetTextSize(ComplexUnitType.Px, SizeText);
-            Deal.SetTextSize(ComplexUnitType.Px, SizeText * 0.78f);
-            BetR1.SetTextSize(ComplexUnitType.Px, SizeText * 0.78f);
-            Draw.SetTextSize(ComplexUnitType.Px, SizeText * 0.78f);
-            BetR2.SetTextSize(ComplexUnitType.Px, SizeText * 0.78f);
-            Fold.SetTextSize(ComplexUnitType.Px, SizeText * 0.78f);
+            // The welcome screen uses the computer's first slot for a
+            // full-width balance message. Restore five equal slots on Deal.
+            void SetWelcomeRow(bool welcome)
+            {
+                CCard1.LayoutParameters = new LinearLayout.LayoutParams(0,
+                    ViewGroup.LayoutParams.WrapContent, 1f);
+                foreach (var card in new[] { CCard2, CCard3, CCard4, CCard5 })
+                    card.Visibility = welcome ? ViewStates.Gone : ViewStates.Visible;
+            }
 
 
             try
@@ -372,7 +358,7 @@ namespace ASCIIPoker
                 consoleView.Append((Char)10 + "");
                 consoleView.Append((Char)10 + "   5 Card Draw");
                 consoleView.Append((Char)10 + "");
-                CCard1.LayoutParameters.Width = HandWidth;
+                SetWelcomeRow(true);
                 CCard1.Append((Char)10 + " " + Username + " Trophies {" + SetTrophies() + " }");
                 CCard1.Append((Char)10 + "");
                 CCard1.Append((Char)10 + " Your Money " + Money.ToString("C", US));
@@ -472,7 +458,7 @@ namespace ASCIIPoker
                 string NumberString;
                 Deal.Click += delegate
                 {
-                    CCard1.LayoutParameters.Width = CardWidth;
+                    SetWelcomeRow(false);
 
                     //Beep
                     if (Sound == true)

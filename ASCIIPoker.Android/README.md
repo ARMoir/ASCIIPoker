@@ -7,7 +7,7 @@ Legacy Google ads and Xamarin.Essentials were removed; sound preferences use
 Android shared preferences. No network permissions are requested.
 
 - Android 6.0+ (API 23), target Android 16 (API 36).
-- ARM64 APK, version 2.2.0 (55).
+- ARM64 APK, version 2.2.1 (56).
 - Package ID: com.asciipoker.asciipoker.
 - Open Actions > Android APK > latest successful run > ASCIIPoker-Android-APK;
   extract the ZIP and sideload the APK.
@@ -20,3 +20,7 @@ Local build: install .NET 10, Android workload, Android API 36 SDK and JDK 21,
 then run `dotnet build ASCIIPoker.Android/ASCIIPoker.Android.csproj -c Release -t:SignAndroidPackage -r android-arm64`.
 The APK is under bin/Release. Device testing remains necessary (layout, audio,
 deal/bet/draw/fold, preferences and balance persistence).
+
+## 2.2.1 layout update
+
+Replace display-height allocations with measured-width/height font fitting, equal-weight card rows, intrinsic text heights and a scrollable game area. Betting and action controls stay visible below the game content. The layout recalculates when window size changes. Device validation is still required.
