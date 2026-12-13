@@ -16,15 +16,21 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.x'
-      - uses: actions/setup-java@v4
+          dotnet-version: '10.0.405'
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
-      - name: Install Android workload and SDK
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+      - name: Install .NET Android workload
         run: |
-          dotnet workload install android
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          dotnet --version
+          dotnet workload install android --skip-manifest-update
+          dotnet workload list
+          sdkmanager --version
       - name: Build signed APK
         run: |
           dotnet publish ASCIIPoker.Android/ASCIIPoker.Android.csproj -c Release -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME"
