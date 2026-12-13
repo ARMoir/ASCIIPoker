@@ -1095,6 +1095,7 @@ namespace ASCIIPoker
 
                         //Evaluate My Hand
                         string MyHandName = EvaluateHand("MyHand");
+                        MyHandValue = HandValue;
                         consoleView.Append((Char)10 + MyHandName);
 
                         //Display Computers Hand
@@ -1155,6 +1156,11 @@ namespace ASCIIPoker
                                 Beep1.Start();
                             }
 
+                        }
+                        else if (MyHandValue == ComputerFinlaHandValue)
+                        {
+                            Bottomtext.Append((Char)10 + "Draw!");
+                            // Equal hands: no money won or lost.
                         }
                         else
                         {
@@ -1706,33 +1712,35 @@ namespace ASCIIPoker
 
             }
 
+            // Pair bonuses grow exponentially so the higher pair always wins.
+            // Trip bonuses dominate the pair in a full house; quad bonuses dominate the kicker.
             //Check Pairs, Three and Four of a kind
             if (C2 > 1)
-            { if (C2 == 2) { HandName = " Pair of 2s" + HandName; Bonus = Bonus + 200000000000; } if (C2 == 3) { HandName = " Three of a Kind 2s" + HandName; Bonus = Bonus + 20000000000000; } if (C2 == 4) { HandName = HandName + " Four of a Kind 2s"; } }
+            { if (C2 == 2) { HandName = " Pair of 2s" + HandName; Bonus = Bonus + 200500000000; } if (C2 == 3) { HandName = " Three of a Kind 2s" + HandName; Bonus = Bonus + 20000000000000; } if (C2 == 4) { HandName = HandName + " Four of a Kind 2s"; Bonus = Bonus + 500000000; } }
             if (C3 > 1)
-            { if (C3 == 2) { HandName = " Pair of 3s" + HandName; Bonus = Bonus + 200500000000; } if (C3 == 3) { HandName = " Three of a Kind 3s" + HandName; Bonus = Bonus + 20050000000000; } if (C3 == 4) { HandName = HandName + " Four of a Kind 3s"; } }
+            { if (C3 == 2) { HandName = " Pair of 3s" + HandName; Bonus = Bonus + 201000000000; } if (C3 == 3) { HandName = " Three of a Kind 3s" + HandName; Bonus = Bonus + 25000000000000; } if (C3 == 4) { HandName = HandName + " Four of a Kind 3s"; Bonus = Bonus + 1000000000; } }
             if (C4 > 1)
-            { if (C4 == 2) { HandName = " Pair of 4s" + HandName; Bonus = Bonus + 201000000000; } if (C4 == 3) { HandName = " Three of a Kind 4s" + HandName; Bonus = Bonus + 20100000000000; } if (C4 == 4) { HandName = HandName + " Four of a Kind 4s"; } }
+            { if (C4 == 2) { HandName = " Pair of 4s" + HandName; Bonus = Bonus + 202000000000; } if (C4 == 3) { HandName = " Three of a Kind 4s" + HandName; Bonus = Bonus + 30000000000000; } if (C4 == 4) { HandName = HandName + " Four of a Kind 4s"; Bonus = Bonus + 1500000000; } }
             if (C5 > 1)
-            { if (C5 == 2) { HandName = " Pair of 5s" + HandName; Bonus = Bonus + 201500000000; } if (C5 == 3) { HandName = " Three of a Kind 5s" + HandName; Bonus = Bonus + 20150000000000; } if (C5 == 4) { HandName = HandName + " Four of a Kind 5s"; } }
+            { if (C5 == 2) { HandName = " Pair of 5s" + HandName; Bonus = Bonus + 204000000000; } if (C5 == 3) { HandName = " Three of a Kind 5s" + HandName; Bonus = Bonus + 35000000000000; } if (C5 == 4) { HandName = HandName + " Four of a Kind 5s"; Bonus = Bonus + 2000000000; } }
             if (C6 > 1)
-            { if (C6 == 2) { HandName = " Pair of 6s" + HandName; Bonus = Bonus + 202000000000; } if (C6 == 3) { HandName = " Three of a Kind 6s" + HandName; Bonus = Bonus + 20200000000000; } if (C6 == 4) { HandName = HandName + " Four of a Kind 6s"; } }
+            { if (C6 == 2) { HandName = " Pair of 6s" + HandName; Bonus = Bonus + 208000000000; } if (C6 == 3) { HandName = " Three of a Kind 6s" + HandName; Bonus = Bonus + 40000000000000; } if (C6 == 4) { HandName = HandName + " Four of a Kind 6s"; Bonus = Bonus + 2500000000; } }
             if (C7 > 1)
-            { if (C7 == 2) { HandName = " Pair of 7s" + HandName; Bonus = Bonus + 202500000000; } if (C7 == 3) { HandName = " Three of a Kind 7s" + HandName; Bonus = Bonus + 20250000000000; } if (C7 == 4) { HandName = HandName + " Four of a Kind 7s"; } }
+            { if (C7 == 2) { HandName = " Pair of 7s" + HandName; Bonus = Bonus + 216000000000; } if (C7 == 3) { HandName = " Three of a Kind 7s" + HandName; Bonus = Bonus + 45000000000000; } if (C7 == 4) { HandName = HandName + " Four of a Kind 7s"; Bonus = Bonus + 3000000000; } }
             if (C8 > 1)
-            { if (C8 == 2) { HandName = " Pair of 8s" + HandName; Bonus = Bonus + 203000000000; } if (C8 == 3) { HandName = " Three of a Kind 8s" + HandName; Bonus = Bonus + 20300000000000; } if (C8 == 4) { HandName = HandName + " Four of a Kind 8s"; } }
+            { if (C8 == 2) { HandName = " Pair of 8s" + HandName; Bonus = Bonus + 232000000000; } if (C8 == 3) { HandName = " Three of a Kind 8s" + HandName; Bonus = Bonus + 50000000000000; } if (C8 == 4) { HandName = HandName + " Four of a Kind 8s"; Bonus = Bonus + 3500000000; } }
             if (C9 > 1)
-            { if (C9 == 2) { HandName = " Pair of 9s" + HandName; Bonus = Bonus + 203500000000; } if (C9 == 3) { HandName = " Three of a Kind 9s" + HandName; Bonus = Bonus + 20350000000000; } if (C9 == 4) { HandName = HandName + " Four of a Kind 9s"; } }
+            { if (C9 == 2) { HandName = " Pair of 9s" + HandName; Bonus = Bonus + 264000000000; } if (C9 == 3) { HandName = " Three of a Kind 9s" + HandName; Bonus = Bonus + 55000000000000; } if (C9 == 4) { HandName = HandName + " Four of a Kind 9s"; Bonus = Bonus + 4000000000; } }
             if (CT > 1)
-            { if (CT == 2) { HandName = " Pair of 10s" + HandName; Bonus = Bonus + 204000000000; } if (CT == 3) { HandName = " Three of a Kind 10s" + HandName; Bonus = Bonus + 20400000000000; } if (CT == 4) { HandName = HandName + " Four of a Kind 10s"; } }
+            { if (CT == 2) { HandName = " Pair of 10s" + HandName; Bonus = Bonus + 328000000000; } if (CT == 3) { HandName = " Three of a Kind 10s" + HandName; Bonus = Bonus + 60000000000000; } if (CT == 4) { HandName = HandName + " Four of a Kind 10s"; Bonus = Bonus + 4500000000; } }
             if (CJ > 1)
-            { if (CJ == 2) { HandName = " Pair of Jacks" + HandName; Bonus = Bonus + 204500000000; } if (CJ == 3) { HandName = " Three of a Kind Jacks" + HandName; Bonus = Bonus + 20450000000000; } if (CJ == 4) { HandName = HandName + "Four of a Kind Jacks"; } }
+            { if (CJ == 2) { HandName = " Pair of Jacks" + HandName; Bonus = Bonus + 456000000000; } if (CJ == 3) { HandName = " Three of a Kind Jacks" + HandName; Bonus = Bonus + 65000000000000; } if (CJ == 4) { HandName = HandName + "Four of a Kind Jacks"; Bonus = Bonus + 5000000000; } }
             if (CQ > 1)
-            { if (CQ == 2) { HandName = " Pair of Queens" + HandName; Bonus = Bonus + 205000000000; } if (CQ == 3) { HandName = " Three of a Kind Queens" + HandName; Bonus = Bonus + 20500000000000; } if (CQ == 4) { HandName = HandName + " Four of a Kind Queens"; } }
+            { if (CQ == 2) { HandName = " Pair of Queens" + HandName; Bonus = Bonus + 712000000000; } if (CQ == 3) { HandName = " Three of a Kind Queens" + HandName; Bonus = Bonus + 70000000000000; } if (CQ == 4) { HandName = HandName + " Four of a Kind Queens"; Bonus = Bonus + 5500000000; } }
             if (CK > 1)
-            { if (CK == 2) { HandName = " Pair of Kings" + HandName; Bonus = Bonus + 205500000000; } if (CK == 3) { HandName = " Three of a Kind Kings" + HandName; Bonus = Bonus + 20550000000000; } if (CK == 4) { HandName = HandName + " Four of a Kind Kings"; } }
+            { if (CK == 2) { HandName = " Pair of Kings" + HandName; Bonus = Bonus + 1224000000000; } if (CK == 3) { HandName = " Three of a Kind Kings" + HandName; Bonus = Bonus + 75000000000000; } if (CK == 4) { HandName = HandName + " Four of a Kind Kings"; Bonus = Bonus + 6000000000; } }
             if (CA > 1)
-            { if (CA == 2) { HandName = " Pair of Aces" + HandName; Bonus = Bonus + 206000000000; } if (CA == 3) { HandName = " Three of a Kind Aces" + HandName; Bonus = Bonus + 20600000000000; } if (CA == 4) { HandName = HandName + " Four of a Kind Aces"; } }
+            { if (CA == 2) { HandName = " Pair of Aces" + HandName; Bonus = Bonus + 2248000000000; } if (CA == 3) { HandName = " Three of a Kind Aces" + HandName; Bonus = Bonus + 80000000000000; } if (CA == 4) { HandName = HandName + " Four of a Kind Aces"; Bonus = Bonus + 6500000000; } }
 
             //High Cards
             if (HandName == "")
@@ -1789,7 +1797,13 @@ namespace ASCIIPoker
             bool IsStright = Stright.Contains("11111");
             if (IsStright == true)
             {
-                HandName = HandName + " Straight"; HandValue = HandValue = HandValue + 500000000000000000 + Bonus;
+                // A-2-3-4-5 is a five-high straight, not an ace-high straight.
+                if (CA == 1 && C2 == 1 && C3 == 1 && C4 == 1 && C5 == 1)
+                {
+                    HandName = " 5 High";
+                    HandValue = HandValue - 300000000;
+                }
+                HandName = HandName + " Straight"; HandValue = HandValue + 500000000000000000 + Bonus;
             }
 
             //Check for Flush

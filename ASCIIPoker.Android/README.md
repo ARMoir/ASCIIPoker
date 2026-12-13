@@ -7,7 +7,7 @@ Legacy Google ads and Xamarin.Essentials were removed; sound preferences use
 Android shared preferences. No network permissions are requested.
 
 - Android 6.0+ (API 23), target Android 16 (API 36).
-- ARM64 APK, version 2.2.2 (57).
+- ARM64 APK, version 2.2.3 (58).
 - Package ID: com.asciipoker.asciipoker.
 - Download `ASCIIPoker.apk` from [the latest GitHub release](https://github.com/ARMoir/ASCIIPoker/releases/latest) (sign in if required). The Actions artifact ZIP remains available as a fallback.
 - CI uses a debug signing key for testing. It is not a durable release key;
@@ -42,3 +42,9 @@ spaces removed; all ten card views align text from the same left edge. Font
 fitting measures representative face and back lines with additional margin,
 while keeping the 2.2.1 controls and message sizes. Verify face-up and hidden
 cards, selection colors, and welcome text on an Android device.
+
+## 2.2.3 poker scoring corrections
+
+Keep the original EvaluateHand count, name, regex and numeric category logic. Pair bonuses double their rank component (500 million × 2^rank index) so the higher pair always dominates the lower pair; trip bonuses increase by 5 trillion per rank, more than the entire pair-bonus range; quad bonuses increase by 500 million per rank, more than any kicker. A-2-3-4-5 loses its ace-high bonus and is named five-high, including when suited. Equal scores produce a draw with no balance change, and showdown explicitly saves the evaluated player's score before evaluating the computer. No change to the original source tree or pre-ai archive. No change to computer difficulty or betting rules otherwise.
+
+Run `python3 tests/test_hand_ranking.py` with .NET 10 installed. It extracts the actual C# evaluator into a temporary console project, independently ranks every valid five-card rank multiset and flush variant, and checks all 7,462 distinct strengths for strictly increasing scores, correct labels for ace-low/royal flushes and order/suit invariance. CI runs this before building the APK. Device testing remains necessary.

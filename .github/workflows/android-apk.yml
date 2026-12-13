@@ -7,6 +7,7 @@ on:
       - '.github/workflows/android-apk.yml'
       - '.github/scripts/publish-android-release.sh'
       - 'global.json'
+      - 'tests/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,6 +23,8 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.405'
+      - name: Verify original poker evaluator
+        run: python3 tests/test_hand_ranking.py
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
