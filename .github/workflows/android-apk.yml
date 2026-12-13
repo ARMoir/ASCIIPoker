@@ -33,7 +33,7 @@ jobs:
           sdkmanager --version
       - name: Build signed APK
         run: |
-          dotnet publish ASCIIPoker.Android/ASCIIPoker.Android.csproj -c Release -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME"
+          dotnet build ASCIIPoker.Android/ASCIIPoker.Android.csproj -c Release -t:SignAndroidPackage -r android-arm64 -p:UseCurrentRuntimeIdentifier=false -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME"
           mkdir -p dist
           apk=$(find ASCIIPoker.Android/bin/Release -name '*-Signed.apk' -print -quit)
           test -n "$apk"

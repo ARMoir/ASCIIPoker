@@ -221,7 +221,8 @@ namespace ASCIIPoker
             //SizeText
             var metric = Resources.DisplayMetrics;
             int WidthFull = (int)(metric.WidthPixels);
-            using var paint = new Paint { Typeface = Font, TextSize = 100f };
+            using var paint = new Paint { TextSize = 100f };
+            paint.SetTypeface(Font);
             float SizeText = Math.Max(1f, (WidthFull / 5f - 4f) * 100f / paint.MeasureText(" ╔════╗ "));
 
             int HeightFull = (int)(metric.HeightPixels);

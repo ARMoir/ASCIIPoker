@@ -9,7 +9,8 @@
     <ApplicationVersion>55</ApplicationVersion>
     <ApplicationDisplayVersion>2.2.0</ApplicationDisplayVersion>
     <SupportedOSPlatformVersion>23</SupportedOSPlatformVersion>
-    <RuntimeIdentifiers>android-arm64;android-arm;android-x64</RuntimeIdentifiers>
+    <RuntimeIdentifier>android-arm64</RuntimeIdentifier>
+    <UseCurrentRuntimeIdentifier>false</UseCurrentRuntimeIdentifier>
     <AndroidPackageFormats>apk</AndroidPackageFormats>
     <AndroidKeyStore>false</AndroidKeyStore>
     <RunAOTCompilation>false</RunAOTCompilation>
