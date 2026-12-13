@@ -7,7 +7,7 @@ Legacy Google ads and Xamarin.Essentials were removed; sound preferences use
 Android shared preferences. No network permissions are requested.
 
 - Android 6.0+ (API 23), target Android 16 (API 36).
-- ARM64 APK, version 2.2.1 (56).
+- ARM64 APK, version 2.2.2 (57).
 - Package ID: com.asciipoker.asciipoker.
 - Download `ASCIIPoker.apk` from [the latest GitHub release](https://github.com/ARMoir/ASCIIPoker/releases/latest) (sign in if required). The Actions artifact ZIP remains available as a fallback.
 - CI uses a debug signing key for testing. It is not a durable release key;
@@ -33,3 +33,12 @@ prunes only previous automated `asciipoker-build-*` releases and their tags.
 Manual releases and historical source/APK files are retained. The repository
 is private, so downloads require authorized GitHub access. Builds continue
 using CI test signing; a persistent signing key is needed for seamless updates.
+
+## 2.2.2 card alignment
+
+Keep the original Tandy text cards and game logic. Face-up card lines now
+have the same visible column count as their borders, with redundant trailing
+spaces removed; all ten card views align text from the same left edge. Font
+fitting measures representative face and back lines with additional margin,
+while keeping the 2.2.1 controls and message sizes. Verify face-up and hidden
+cards, selection colors, and welcome text on an Android device.

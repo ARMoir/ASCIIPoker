@@ -237,8 +237,26 @@ namespace ASCIIPoker
                 float density = Resources.DisplayMetrics.Density;
                 using var paint = new Paint { TextSize = 100f };
                 paint.SetTypeface(Font);
-                // Each card can contain eight columns including its spaces.
-                float widthSize = (width / 5f - 2f * density) * 100f /
+                // Fit actual face and back lines, including suit/face glyphs.
+                // Keep the original text art; reserve room for glyph overhang.
+                string[] samples =
+                {
+                    " " + TL + H + H + H + H + TR + " ",
+                    " " + V + S + S + S + S + V + " ",
+                    " " + V + S + AP + S + V + " ",
+                    " " + V + " 10 " + V + " ",
+                    " " + V + " KS " + V + " ",
+                    " " + V + "♣  ☺" + V + " ",
+                    " " + V + "♦  ☻" + V + " ",
+                    " " + V + "♥  ☻" + V + " ",
+                    " " + V + "♠  ☺" + V + " ",
+                    " " + V + "☺  ♣" + V + " ",
+                    " " + V + "☻  ♦" + V + " ",
+                    " " + BL + H + H + H + H + BR + " "
+                };
+                float widest = samples.Max(line => paint.MeasureText(line));
+                float widthSize = Math.Max(1f, width / 5f - 6f * density) * 100f / widest;
+                float originalWidthSize = (width / 5f - 2f * density) * 100f /
                     paint.MeasureText(" ╔════╗ ");
                 // The original game uses up to six lines per hand and
                 // several message lines. Leave room for the fixed controls.
@@ -250,11 +268,14 @@ namespace ASCIIPoker
                 float size = Math.Max(1f, Math.Min(widthSize,
                     Math.Max(14f * density, heightSize)));
                 foreach (var card in cards)
-                    card.SetTextSize(ComplexUnitType.Px, size);
+                    card.SetTextSize(ComplexUnitType.Px, Math.Max(1f, size * 0.92f));
+                // Do not shrink the rest of the interface just to fit cards.
+                float uiSize = Math.Max(1f, Math.Min(originalWidthSize,
+                    Math.Max(14f * density, heightSize)));
                 foreach (var message in messages)
-                    message.SetTextSize(ComplexUnitType.Px, size * 0.85f);
+                    message.SetTextSize(ComplexUnitType.Px, uiSize * 0.85f);
                 foreach (var button in buttons)
-                    button.SetTextSize(ComplexUnitType.Px, Math.Min(size * 0.80f, 18f * density));
+                    button.SetTextSize(ComplexUnitType.Px, Math.Min(uiSize * 0.80f, 18f * density));
                 BetSpinner.SetMinimumHeight((int)(48 * density));
             }
             root.LayoutChange += (sender, args) => FitGame();
@@ -1531,77 +1552,77 @@ namespace ASCIIPoker
             //Card1
             Suit = GetSuit(HandArray[0]);
             Face = GetFace(HandArray[0]);
-            Top1.Append(V + Suit + "  " + Face + V + " ");
+            Top1.Append(V + Suit + "  " + Face + V);
             Ten = HandArray[0].Contains("T");
             if (Ten == true)
             {
-                Middle1.Append(V + " " + "10" + " " + V + " ");
+                Middle1.Append(V + " " + "10" + " " + V);
             }
             else
             {
-                Middle1.Append(V + " " + HandArray[0] + " " + V + " ");
+                Middle1.Append(V + " " + HandArray[0] + " " + V);
             }
-            Bottom1.Append(V + Face + "  " + Suit + V + " ");
+            Bottom1.Append(V + Face + "  " + Suit + V);
 
             //Card2
             Suit = GetSuit(HandArray[1]);
             Face = GetFace(HandArray[1]);
-            Top2.Append(V + Suit + "  " + Face + V + " ");
+            Top2.Append(V + Suit + "  " + Face + V);
             Ten = HandArray[1].Contains("T");
             if (Ten == true)
             {
-                Middle2.Append(V + " " + "10" + " " + V + " ");
+                Middle2.Append(V + " " + "10" + " " + V);
             }
             else
             {
-                Middle2.Append(V + " " + HandArray[1] + " " + V + " ");
+                Middle2.Append(V + " " + HandArray[1] + " " + V);
             }
-            Bottom2.Append(V + Face + "  " + Suit + V + " ");
+            Bottom2.Append(V + Face + "  " + Suit + V);
 
             //Card3
             Suit = GetSuit(HandArray[2]);
             Face = GetFace(HandArray[2]);
-            Top3.Append(V + Suit + "  " + Face + V + " ");
+            Top3.Append(V + Suit + "  " + Face + V);
             Ten = HandArray[2].Contains("T");
             if (Ten == true)
             {
-                Middle3.Append(V + " " + "10" + " " + V + " ");
+                Middle3.Append(V + " " + "10" + " " + V);
             }
             else
             {
-                Middle3.Append(V + " " + HandArray[2] + " " + V + " ");
+                Middle3.Append(V + " " + HandArray[2] + " " + V);
             }
-            Bottom3.Append(V + Face + "  " + Suit + V + " ");
+            Bottom3.Append(V + Face + "  " + Suit + V);
 
             //Card4
             Suit = GetSuit(HandArray[3]);
             Face = GetFace(HandArray[3]);
-            Top4.Append(V + Suit + "  " + Face + V + " ");
+            Top4.Append(V + Suit + "  " + Face + V);
             Ten = HandArray[3].Contains("T");
             if (Ten == true)
             {
-                Middle4.Append(V + " " + "10" + " " + V + " ");
+                Middle4.Append(V + " " + "10" + " " + V);
             }
             else
             {
-                Middle4.Append(V + " " + HandArray[3] + " " + V + " ");
+                Middle4.Append(V + " " + HandArray[3] + " " + V);
             }
-            Bottom4.Append(V + Face + "  " + Suit + V + " ");
+            Bottom4.Append(V + Face + "  " + Suit + V);
 
             //Card5
             Suit = GetSuit(HandArray[4]);
             Face = GetFace(HandArray[4]);
-            Top5.Append(V + Suit + "  " + Face + V + " ");
+            Top5.Append(V + Suit + "  " + Face + V);
             Ten = HandArray[4].Contains("T");
             if (Ten == true)
             {
-                Middle5.Append(V + " " + "10" + " " + V + " ");
+                Middle5.Append(V + " " + "10" + " " + V);
             }
             else
             {
-                Middle5.Append(V + " " + HandArray[4] + " " + V + " ");
+                Middle5.Append(V + " " + HandArray[4] + " " + V);
             }
-            Bottom5.Append(V + Face + "  " + Suit + V + " ");
+            Bottom5.Append(V + Face + "  " + Suit + V);
 
             TopD = Top.ToString();
             MiddleD = Middle.ToString();
