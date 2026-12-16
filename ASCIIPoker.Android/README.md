@@ -7,7 +7,7 @@ Legacy Google ads and Xamarin.Essentials were removed; sound preferences use
 Android shared preferences. No network permissions are requested.
 
 - Android 6.0+ (API 23), target Android 16 (API 36).
-- ARM64 APK, version 2.3.1 (60).
+- ARM64 APK, version 2.3.2 (61).
 - Package ID: com.asciipoker.asciipoker.
 - Download `ASCIIPoker.apk` from [the latest GitHub release](https://github.com/ARMoir/ASCIIPoker/releases/latest) (sign in if required). The Actions artifact ZIP remains available as a fallback.
 - CI uses a debug signing key for testing. It is not a durable release key;
@@ -56,3 +56,7 @@ Open **Texas Hold'em** in the overflow menu. Back returns to the original five-c
 ## 2.3.1 Live Hold'em hand names
 
 The bottom text shows the player's current made hand from the dealt hole cards and revealed board. Pre-flop displays a pair or high card; flop through river use the existing best-five evaluator. At the end both hands and the winner (or split pot) are displayed. After a fold, both hole cards are revealed and the labels describe the cards available at that moment; the winner is determined by the fold, not by comparing hand strength. No undealt community cards are exposed.
+
+## 2.3.2 Hold'em menu and sound
+
+Hold'em now inflates the existing action-bar menu, with 5 Card Draw to return to the original game, About, Exit, and the original sound action. The Sound preference is shared with Draw and persisted in the existing preferences. Deal, street changes, betting and hand endings use the bundled Tandy beeps. Audio is paused when leaving the activity and released on destruction. Device validation of the menu and audio remains necessary.

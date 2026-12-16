@@ -1,5 +1,6 @@
 using Android.App;
 using Android.Graphics;
+using Android.Media;
 using Android.OS;
 using Android.Util;
 using Android.Views;
@@ -18,6 +19,7 @@ namespace ASCIIPoker
         private TextView[] player, computer, board;
         private TextView header, status, footer;
         private Button deal, call, raise, fold;
+        private MediaPlayer beep1, beep2, beep4;
 
         protected override void OnCreate(Bundle savedInstanceState)
         {
@@ -25,6 +27,11 @@ namespace ASCIIPoker
             SetContentView(Resource.Layout.main);
             Window.SetFlags(WindowManagerFlags.KeepScreenOn, WindowManagerFlags.KeepScreenOn);
             ActionBar?.SetDisplayHomeAsUpEnabled(true);
+            using (var prefs = GetSharedPreferences(PackageName + ".xamarinessentials", Android.Content.FileCreationMode.Private))
+                MainActivity.Sound = prefs.GetBoolean("Sound", true);
+            beep1 = MediaPlayer.Create(this, Resource.Raw.pcbeeptandy1);
+            beep2 = MediaPlayer.Create(this, Resource.Raw.pcbeeptandy2);
+            beep4 = MediaPlayer.Create(this, Resource.Raw.pcbeeptandy4);
             var root = FindViewById<LinearLayout>(Resource.Id.gameRoot);
             player = new[] { FindViewById<TextView>(Resource.Id.Card1), FindViewById<TextView>(Resource.Id.Card2) };
             computer = new[] { FindViewById<TextView>(Resource.Id.Card4), FindViewById<TextView>(Resource.Id.Card5) };
@@ -89,22 +96,91 @@ namespace ASCIIPoker
                     (deck[i], deck[j]) = (deck[j], deck[i]);
                 }
                 game.Start(deck);
+                Play(beep4);
                 Continue();
             };
-            call.Click += (sender, args) => { game.Act(0); Continue(); };
-            raise.Click += (sender, args) => { game.Act(1); Continue(); };
-            fold.Click += (sender, args) => { game.Act(2); Continue(); };
+            call.Click += (sender, args) => Act(0);
+            raise.Click += (sender, args) => Act(1);
+            fold.Click += (sender, args) => Act(2);
             Render();
+        }
+
+        public override bool OnCreateOptionsMenu(IMenu menu)
+        {
+            MenuInflater.Inflate(Resource.Menu.top_menus, menu);
+            menu.FindItem(Resource.Id.menu_holdem).SetTitle("5 Card Draw");
+            return true;
         }
 
         public override bool OnOptionsItemSelected(IMenuItem item)
         {
-            if (item.ItemId == Android.Resource.Id.Home)
+            if (item.ItemId == Android.Resource.Id.Home || item.ItemId == Resource.Id.menu_holdem)
             {
                 Finish();
                 return true;
             }
+            if (item.ItemId == Resource.Id.menu_sound)
+            {
+                MainActivity.Sound = !MainActivity.Sound;
+                using var prefs = GetSharedPreferences(PackageName + ".xamarinessentials", Android.Content.FileCreationMode.Private);
+                prefs.Edit().PutBoolean("Sound", MainActivity.Sound).Apply();
+                if (!MainActivity.Sound) StopSounds();
+                Toast.MakeText(this, MainActivity.Sound ? "Sound: ON" : "Sound: OFF", ToastLength.Short).Show();
+                return true;
+            }
+            if (item.ItemId == Resource.Id.menu_about)
+            {
+                var version = PackageManager.GetPackageInfo(PackageName, 0)?.VersionName ?? "";
+                new AlertDialog.Builder(this).SetTitle("About ASCIIPoker")
+                    .SetMessage(version + "\nCreated by Alex Moir\nAlex@Moir.pw\n\nASCII American Standard Code for Information Interchange.")
+                    .SetPositiveButton("OK", (sender, args) => { }).Show();
+                return true;
+            }
+            if (item.ItemId == Resource.Id.menu_exit)
+            {
+                FinishAffinity();
+                return true;
+            }
             return base.OnOptionsItemSelected(item);
+        }
+
+        private void Play(MediaPlayer sound)
+        {
+            if (!MainActivity.Sound || sound == null) return;
+            StopSounds();
+            sound.SeekTo(0);
+            sound.Start();
+        }
+
+        private void StopSounds()
+        {
+            foreach (var sound in new[] { beep1, beep2, beep4 })
+                if (sound != null && sound.IsPlaying) sound.Pause();
+        }
+
+        protected override void OnPause()
+        {
+            StopSounds();
+            base.OnPause();
+        }
+
+        protected override void OnDestroy()
+        {
+            foreach (var sound in new[] { beep1, beep2, beep4 })
+            {
+                sound?.Release();
+                sound?.Dispose();
+            }
+            base.OnDestroy();
+        }
+
+        private void Act(int action)
+        {
+            int street = game.Street;
+            game.Act(action);
+            Continue();
+            Play(!game.Active && game.Showdown ? beep1 :
+                !game.Active ? beep2 : game.Street != street ? beep4 : beep1);
         }
 
         private void Continue()
