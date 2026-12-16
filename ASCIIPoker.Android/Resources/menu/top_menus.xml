@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:id="@+id/menu_holdem" android:title="Texas Hold'em" android:showAsAction="never" />
   <item android:id="@+id/menu_about" android:title="About" android:showAsAction="never" />
   <item android:id="@+id/menu_exit" android:title="Exit" android:showAsAction="never" />
   <item android:id="@+id/menu_sound" android:title="Sound" android:icon="@drawable/sound" android:showAsAction="always" />

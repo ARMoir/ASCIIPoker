@@ -93,6 +93,64 @@ static class Program
             if (ordered.Count(x=>x.category==category)!=expected[category])
                 throw new Exception("Incorrect category coverage: " + category);
         Console.WriteLine("PASS: all 7,462 distinct five-card hand strengths; strict order, wheel/royal labels and suit/order invariance.");
+        string[] Cards(string text) => text.Split(' ');
+        var board = Cards("TH JH QH KH AH");
+        long originalScore = HandValue;
+        var royal = BestHoldemHand(board.Concat(Cards("2C 3D")));
+        if (royal.Name != "Royal Flush" || royal.Score != BestHoldemHand(board.Concat(Cards("AS AD"))).Score)
+            throw new Exception("Board-only tie failed");
+        if (BestHoldemHand(Cards("AC AD AS KC KD KS 2H")).Score != BestHoldemHand(Cards("AC AD AS KC KD")).Score)
+            throw new Exception("Two trips must make the higher full house");
+        if (BestHoldemHand(Cards("AC 2D 3S 4C 5H 6D KH")).Score <= BestHoldemHand(Cards("AC 2D 3S 4C 5H KD QH")).Score)
+            throw new Exception("Six-high straight must beat wheel");
+        if (BestHoldemHand(Cards("AC AD KH QS JC 4D 3H")).Score <= BestHoldemHand(Cards("AC AD KH QS TC 4D 3H")).Score)
+            throw new Exception("Kicker comparison failed");
+        if (HandValue != originalScore) throw new Exception("Hold'em changed original game score");
+        var random = new Random(42);
+        var deck = (from r in "23456789TJQKA" from s in "CDHS" select $"{r}{s}").ToArray();
+        for (int n = 0; n < 200; n++)
+        {
+            var seven = deck.OrderBy(_ => random.Next()).Take(7).ToArray();
+            long best = -1;
+            for (int a=0;a<7;a++) for (int b=a+1;b<7;b++)
+            {
+                var five = seven.Where((_,i) => i!=a && i!=b).ToList();
+                ComputerHand = five;
+                EvaluateHand("ComputerHand");
+                best = Math.Max(best, HandValue);
+            }
+            if (BestHoldemHand(seven).Score != best) throw new Exception("Best of seven failed");
+        }
+        var game = new ASCIIPoker.HoldemGame(BestHoldemHand);
+        game.Start(deck);
+        if (game.Actor != 0 || game.Pot != 15 || game.Balance != 995 || game.ToCall != 5)
+            throw new Exception("Initial blinds failed");
+        game.Act(0);
+        if (game.Actor != 1 || game.Street != 0 || game.ToCall != 0)
+            throw new Exception("Big blind option failed");
+        game.Act(1);
+        if (game.CanRaise || game.ToCall != 10) throw new Exception("Raise cap failed");
+        game.Act(0);
+        if (game.Street != 1 || game.Board.Count != 3 || game.Actor != 1)
+            throw new Exception("Flop transition failed");
+        for (int street=1;street<=3;street++)
+        {
+            game.Act(0);
+            game.Act(0);
+            if (street<3 && game.Board.Count != street+3)
+                throw new Exception("Board progression failed");
+        }
+        if (game.Active || !game.Showdown || game.Pot != 0 ||
+            game.Player.Concat(game.Computer).Concat(game.Board).Distinct().Count() != 9)
+            throw new Exception("Showdown failed");
+        int before = game.Balance;
+        game.Start(deck);
+        if (game.Actor != 1 || game.PlayerDealer) throw new Exception("Dealer rotation failed");
+        game.Act(0);
+        game.Act(2);
+        if (game.Active || game.Showdown || game.Pot != 0 || game.Balance != before - 10)
+            throw new Exception("Fold settlement failed");
+        Console.WriteLine("PASS: Hold'em best-of-seven, ties, kickers, blinds, betting, board progression, showdown and fold.");
     }
 }
 """
@@ -102,5 +160,6 @@ with tempfile.TemporaryDirectory(prefix="asciipoker-ranks-") as tmp:
         '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
         '<TargetFramework>net10.0</TargetFramework></PropertyGroup></Project>', encoding="utf-8")
     (folder / "Program.cs").write_text(program, encoding="utf-8")
+    (folder / "HoldemGame.cs").write_text((root / "ASCIIPoker.Android/HoldemGame.cs").read_text(encoding="utf-8"), encoding="utf-8")
     subprocess.run(["dotnet", "run", "--project", str(folder / "PokerRanking.csproj"), "-c", "Release"],
                    cwd=root, check=True)

@@ -93,6 +93,12 @@ namespace ASCIIPoker
    
             string MenuItem = item.TitleFormatted?.ToString() ?? "";
 
+            if (item.ItemId == Resource.Id.menu_holdem)
+            {
+                StartActivity(typeof(HoldemActivity));
+                return true;
+            }
+
             if (MenuItem == "About")
             {
                 var Version = PackageManager.GetPackageInfo(PackageName, 0)?.VersionName ?? "";
@@ -1655,17 +1661,21 @@ namespace ASCIIPoker
         public static string EvaluateHand(string Hand)
         {
 
-            string HandName = "";
-            HandValue = 0;
-            long Bonus = 0;
-            string[] HandArray = { "" };
-            bool IsFlush = false;
-
             //Which Hand
+            string[] HandArray = { "" };
             if (Hand == "MyHand")
             { HandArray = MyHand.ToArray(); }
             else if (Hand == "ComputerHand")
             { HandArray = ComputerHand.ToArray(); }
+            return EvaluateHand(HandArray);
+        }
+
+        private static string EvaluateHand(string[] HandArray)
+        {
+            string HandName = "";
+            HandValue = 0;
+            long Bonus = 0;
+            bool IsFlush = false;
 
             //Check number of each card and Suit
             int CA = 0; int C2 = 0; int C3 = 0; int C4 = 0; int C5 = 0;
@@ -1841,6 +1851,35 @@ namespace ASCIIPoker
 
             HandName = HandName.Trim();
             return HandName;
+        }
+
+        // Hold'em: reuse the original five-card evaluator for every combination.
+        public static (long Score, string Name) BestHoldemHand(IEnumerable<string> cards)
+        {
+            var hand = cards.ToArray();
+            if (hand.Length < 5 || hand.Length > 7 || hand.Distinct().Count() != hand.Length)
+                throw new ArgumentException("Expected five to seven distinct cards.", nameof(cards));
+            long previous = HandValue;
+            long best = -1;
+            string name = "";
+            try
+            {
+                for (int a = 0; a < hand.Length - 4; a++)
+                for (int b = a + 1; b < hand.Length - 3; b++)
+                for (int c = b + 1; c < hand.Length - 2; c++)
+                for (int d = c + 1; d < hand.Length - 1; d++)
+                for (int e = d + 1; e < hand.Length; e++)
+                {
+                    string candidate = EvaluateHand(new[] { hand[a], hand[b], hand[c], hand[d], hand[e] });
+                    if (HandValue > best)
+                    {
+                        best = HandValue;
+                        name = candidate;
+                    }
+                }
+                return (best, name);
+            }
+            finally { HandValue = previous; }
         }
 
         public static int SetDifficulty()

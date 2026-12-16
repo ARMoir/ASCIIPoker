@@ -6,8 +6,8 @@
     <AssemblyName>ASCIIPoker</AssemblyName>
     <ApplicationId>com.asciipoker.asciipoker</ApplicationId>
     <ApplicationTitle>ASCIIPoker</ApplicationTitle>
-    <ApplicationVersion>58</ApplicationVersion>
-    <ApplicationDisplayVersion>2.2.3</ApplicationDisplayVersion>
+    <ApplicationVersion>59</ApplicationVersion>
+    <ApplicationDisplayVersion>2.3.0</ApplicationDisplayVersion>
     <SupportedOSPlatformVersion>23</SupportedOSPlatformVersion>
     <RuntimeIdentifier>android-arm64</RuntimeIdentifier>
     <UseCurrentRuntimeIdentifier>false</UseCurrentRuntimeIdentifier>

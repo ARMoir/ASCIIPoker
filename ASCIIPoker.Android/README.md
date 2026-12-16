@@ -7,7 +7,7 @@ Legacy Google ads and Xamarin.Essentials were removed; sound preferences use
 Android shared preferences. No network permissions are requested.
 
 - Android 6.0+ (API 23), target Android 16 (API 36).
-- ARM64 APK, version 2.2.3 (58).
+- ARM64 APK, version 2.3.0 (59).
 - Package ID: com.asciipoker.asciipoker.
 - Download `ASCIIPoker.apk` from [the latest GitHub release](https://github.com/ARMoir/ASCIIPoker/releases/latest) (sign in if required). The Actions artifact ZIP remains available as a fallback.
 - CI uses a debug signing key for testing. It is not a durable release key;
@@ -48,3 +48,7 @@ cards, selection colors, and welcome text on an Android device.
 Keep the original EvaluateHand count, name, regex and numeric category logic. Pair bonuses double their rank component (500 million × 2^rank index) so the higher pair always dominates the lower pair; trip bonuses increase by 5 trillion per rank, more than the entire pair-bonus range; quad bonuses increase by 500 million per rank, more than any kicker. A-2-3-4-5 loses its ace-high bonus and is named five-high, including when suited. Equal scores produce a draw with no balance change, and showdown explicitly saves the evaluated player's score before evaluating the computer. No change to the original source tree or pre-ai archive. No change to computer difficulty or betting rules otherwise.
 
 Run `python3 tests/test_hand_ranking.py` with .NET 10 installed. It extracts the actual C# evaluator into a temporary console project, independently ranks every valid five-card rank multiset and flush variant, and checks all 7,462 distinct strengths for strictly increasing scores, correct labels for ace-low/royal flushes and order/suit invariance. CI runs this before building the APK. Device testing remains necessary.
+
+## 2.3.0 Texas Hold'em
+
+Open **Texas Hold'em** in the overflow menu. Back returns to the original five-card Draw game without changing its hand or saved balance. Hold'em is an offline heads-up fixed-limit game with separate, session-only play credits, rotating dealer, 5/10 blinds, 10/20 bets, one raise per street, and automatic credit refill when fewer than 120 credits remain at the next deal. No all-ins, side pots, real money, or multiplayer. CPU uses only its own cards and visible community cards. Flop, turn and river are dealt from one shuffled deck; the original evaluator compares all five-card combinations, including board-only ties. The new mode reuses the original layout, Tandy font and card art; it does not yet use the Draw sound effects. Existing CI tests now also cover the Hold'em evaluator and betting flow. Device validation is still required.
