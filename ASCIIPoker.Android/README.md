@@ -7,7 +7,7 @@ Legacy Google ads and Xamarin.Essentials were removed; sound preferences use
 Android shared preferences. No network permissions are requested.
 
 - Android 6.0+ (API 23), target Android 16 (API 36).
-- ARM64 APK, version 2.3.5 (64).
+- ARM64 APK, version 2.3.6 (65).
 - Package ID: com.asciipoker.asciipoker.
 - Download `ASCIIPoker.apk` from [the latest GitHub release](https://github.com/ARMoir/ASCIIPoker/releases/latest) (sign in if required). The Actions artifact ZIP remains available as a fallback.
 - CI uses a debug signing key for testing. It is not a durable release key;
@@ -72,3 +72,7 @@ Remove the expandable middle spacer and use a fixed 8dp gap before the CPU label
 ## 2.3.5 Hold'em fold privacy
 
 Reveal CPU cards and hand name only at showdown. A fold by either side keeps the CPU cards face down and preserves the player's current hand description and winner message. Regression tests cover either player folding on all four streets and the existing showdown behavior. No changes to Draw or betting rules.
+
+## 2.3.6 Simple dealer marker
+
+Replace the multiline ASCII chip with a single orange `(D)` in the existing Tandy typeface, slightly enlarged and centered beside the current dealer's cards. Dealer rotation, table spacing and game logic are unchanged.

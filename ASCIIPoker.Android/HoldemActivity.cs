@@ -18,7 +18,7 @@ namespace ASCIIPoker
         private readonly HoldemGame game = new(MainActivity.BestHoldemHand);
         private TextView[] player, computer, board;
         private TextView header, status, footer, playerChip, computerChip;
-        private const string DealerChip = "  .---.  \n /#-#-#\\ \n|#  D  #|\n \\#-#-#/ \n  '---'  ";
+        private const string DealerChip = "(D)";
         private Button deal, call, raise, fold;
         private MediaPlayer beep1, beep2, beep4;
 
@@ -120,10 +120,9 @@ namespace ASCIIPoker
                 float density = Resources.DisplayMetrics.Density;
                 float size = Math.Max(1f, (width / 5f - 4f * density) * 100f / widest);
                 foreach (var card in allCards) card.SetTextSize(ComplexUnitType.Px, size * .92f);
-                // The chip is wider than a card's text. Fit its own glyphs
-                // instead of letting Android wrap and distort the outline.
-                float chipWidth = DealerChip.Split('\n').Max(line => paint.MeasureText(line));
-                float chipSize = Math.Min(size * .92f,
+                // Keep the simple dealer marker prominent without exceeding its slot.
+                float chipWidth = paint.MeasureText(DealerChip);
+                float chipSize = Math.Min(size * 1.2f,
                     Math.Max(1f, (width / 5f - 4f * density) * 100f / chipWidth));
                 playerChip.SetTextSize(ComplexUnitType.Px, chipSize);
                 computerChip.SetTextSize(ComplexUnitType.Px, chipSize);
