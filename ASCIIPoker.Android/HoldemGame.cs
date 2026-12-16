@@ -32,6 +32,23 @@ namespace ASCIIPoker
         internal bool CanRaise => Active && Math.Max(paid[0], paid[1]) < 2 * Stake;
         internal string StreetName => new[] { "Pre-flop", "Flop", "Turn", "River" }[Street];
 
+        internal string PlayerHandName => DescribeHand(Player);
+        // Reveal the opponent's hand only when the hand has ended, including folds.
+        internal string ComputerHandName => Active ? "" : DescribeHand(Computer);
+
+        private string DescribeHand(List<string> hole)
+        {
+            if (hole.Count != 2) return "";
+            if (Board.Count >= 3) return rank(hole.Concat(Board)).Name;
+
+            // Pre-flop only has two cards: report a made pair or high card.
+            const string ranks = "23456789TJQKA";
+            string[] names = { "2", "3", "4", "5", "6", "7", "8", "9", "10", "Jack", "Queen", "King", "Ace" };
+            int first = ranks.IndexOf(hole[0][0]), second = ranks.IndexOf(hole[1][0]);
+            string name = names[Math.Max(first, second)];
+            return first == second ? "Pair of " + name + "s" : name + " High";
+        }
+
         internal HoldemGame(Func<IEnumerable<string>, (long Score, string Name)> rank)
         {
             this.rank = rank;
@@ -80,7 +97,7 @@ namespace ASCIIPoker
             string name = who == 0 ? "You" : "CPU";
             if (action == 2)
             {
-                Finish(1 - who, false, name + " folded.");
+                Finish(1 - who, false, name + " folded. Winner by fold.");
                 return;
             }
             int call = ToCall;
@@ -107,7 +124,7 @@ namespace ASCIIPoker
                 var player = rank(Player.Concat(Board));
                 var computer = rank(Computer.Concat(Board));
                 int winner = player.Score == computer.Score ? -1 : player.Score > computer.Score ? 0 : 1;
-                Finish(winner, true, "You: " + player.Name + "\nCPU: " + computer.Name);
+                Finish(winner, true, "Showdown.");
                 return;
             }
             Street++;

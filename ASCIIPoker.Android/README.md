@@ -7,7 +7,7 @@ Legacy Google ads and Xamarin.Essentials were removed; sound preferences use
 Android shared preferences. No network permissions are requested.
 
 - Android 6.0+ (API 23), target Android 16 (API 36).
-- ARM64 APK, version 2.3.0 (59).
+- ARM64 APK, version 2.3.1 (60).
 - Package ID: com.asciipoker.asciipoker.
 - Download `ASCIIPoker.apk` from [the latest GitHub release](https://github.com/ARMoir/ASCIIPoker/releases/latest) (sign in if required). The Actions artifact ZIP remains available as a fallback.
 - CI uses a debug signing key for testing. It is not a durable release key;
@@ -52,3 +52,7 @@ Run `python3 tests/test_hand_ranking.py` with .NET 10 installed. It extracts the
 ## 2.3.0 Texas Hold'em
 
 Open **Texas Hold'em** in the overflow menu. Back returns to the original five-card Draw game without changing its hand or saved balance. Hold'em is an offline heads-up fixed-limit game with separate, session-only play credits, rotating dealer, 5/10 blinds, 10/20 bets, one raise per street, and automatic credit refill when fewer than 120 credits remain at the next deal. No all-ins, side pots, real money, or multiplayer. CPU uses only its own cards and visible community cards. Flop, turn and river are dealt from one shuffled deck; the original evaluator compares all five-card combinations, including board-only ties. The new mode reuses the original layout, Tandy font and card art; it does not yet use the Draw sound effects. Existing CI tests now also cover the Hold'em evaluator and betting flow. Device validation is still required.
+
+## 2.3.1 Live Hold'em hand names
+
+The bottom text shows the player's current made hand from the dealt hole cards and revealed board. Pre-flop displays a pair or high card; flop through river use the existing best-five evaluator. At the end both hands and the winner (or split pot) are displayed. After a fold, both hole cards are revealed and the labels describe the cards available at that moment; the winner is determined by the fold, not by comparing hand strength. No undealt community cards are exposed.

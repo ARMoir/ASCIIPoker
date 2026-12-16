@@ -123,6 +123,8 @@ static class Program
         }
         var game = new ASCIIPoker.HoldemGame(BestHoldemHand);
         game.Start(deck);
+        if (game.PlayerHandName != "Pair of 2s" || game.ComputerHandName != "")
+            throw new Exception("Pre-flop pair or CPU privacy failed");
         if (game.Actor != 0 || game.Pot != 15 || game.Balance != 995 || game.ToCall != 5)
             throw new Exception("Initial blinds failed");
         game.Act(0);
@@ -135,6 +137,9 @@ static class Program
             throw new Exception("Flop transition failed");
         for (int street=1;street<=3;street++)
         {
+            if (game.PlayerHandName != BestHoldemHand(game.Player.Concat(game.Board)).Name ||
+                game.ComputerHandName != "")
+                throw new Exception("Live hand label or CPU privacy failed");
             game.Act(0);
             game.Act(0);
             if (street<3 && game.Board.Count != street+3)
@@ -143,6 +148,11 @@ static class Program
         if (game.Active || !game.Showdown || game.Pot != 0 ||
             game.Player.Concat(game.Computer).Concat(game.Board).Distinct().Count() != 9)
             throw new Exception("Showdown failed");
+        if (game.PlayerHandName != BestHoldemHand(game.Player.Concat(game.Board)).Name ||
+            game.ComputerHandName != BestHoldemHand(game.Computer.Concat(game.Board)).Name ||
+            !game.Message.Contains("Showdown.") ||
+            !(game.Message.Contains("wins") || game.Message.Contains("win ") || game.Message.Contains("Split pot")))
+            throw new Exception("Final hand names or winner missing");
         int before = game.Balance;
         game.Start(deck);
         if (game.Actor != 1 || game.PlayerDealer) throw new Exception("Dealer rotation failed");
@@ -150,7 +160,15 @@ static class Program
         game.Act(2);
         if (game.Active || game.Showdown || game.Pot != 0 || game.Balance != before - 10)
             throw new Exception("Fold settlement failed");
-        Console.WriteLine("PASS: Hold'em best-of-seven, ties, kickers, blinds, betting, board progression, showdown and fold.");
+        if (game.PlayerHandName != "Pair of 2s" || game.ComputerHandName != "Pair of 2s" ||
+            !game.Message.Contains("Winner by fold.") || !game.Message.Contains("CPU wins"))
+            throw new Exception("Fold result labels failed");
+        var highDeck = new[] { "AC", "KC", "7D", "QD" }
+            .Concat(deck.Where(card => !new[] { "AC", "KC", "7D", "QD" }.Contains(card))).ToArray();
+        game.Start(highDeck);
+        if (game.PlayerHandName != "Ace High" || game.ComputerHandName != "")
+            throw new Exception("Pre-flop high-card label failed");
+        Console.WriteLine("PASS: Hold'em best-of-seven, ties, kickers, blinds, betting, board progression, live hand labels, showdown and fold.");
     }
 }
 """

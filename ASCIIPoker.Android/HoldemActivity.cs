@@ -129,12 +129,15 @@ namespace ASCIIPoker
             for (int i = 0; i < 2; i++)
             {
                 player[i].Text = game.Player.Count > i ? Face(game.Player[i]) : MainActivity.CardBack;
-                computer[i].Text = game.Showdown ? Face(game.Computer[i]) : MainActivity.CardBack;
+                computer[i].Text = !game.Active && game.Computer.Count == 2 ? Face(game.Computer[i]) : MainActivity.CardBack;
             }
             for (int i = 0; i < 5; i++)
                 board[i].Text = game.Board.Count > i ? Face(game.Board[i]) : MainActivity.CardBack;
             status.Text = "\n" + game.StreetName + " | Pot: " + game.Pot + "\nCommunity cards";
-            footer.Text = "\n" + game.Message + "\n" +
+            footer.Text = "\n" + (game.Player.Count == 0 ? "" :
+                "Your hand: " + game.PlayerHandName + "\n" +
+                (game.Active ? "" : "CPU hand: " + game.ComputerHandName + "\n")) +
+                game.Message + "\n" +
                 (game.Active ? "Your action. Limit: " + game.Stake :
                  "Play credits only. 5/10 blinds; 10/20 limit.");
             deal.Text = game.Balance < HoldemGame.MinimumStack && !game.Active ? "Refill" : "Deal";
