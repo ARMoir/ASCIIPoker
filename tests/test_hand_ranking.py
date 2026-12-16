@@ -105,6 +105,28 @@ static class Program
             throw new Exception("Six-high straight must beat wheel");
         if (BestHoldemHand(Cards("AC AD KH QS JC 4D 3H")).Score <= BestHoldemHand(Cards("AC AD KH QS TC 4D 3H")).Score)
             throw new Exception("Kicker comparison failed");
+        // Regression: two queen-high hands from the reported river showdown.
+        var playerHigh = BestHoldemHand(Cards("8S JD 4S QD 2S 5D 9S"));
+        var cpuHigh = BestHoldemHand(Cards("7S 3D 4S QD 2S 5D 9S"));
+        if (playerHigh.Name != "Queen High (J, 9, 8, 5 kickers)" ||
+            cpuHigh.Name != "Queen High (9, 7, 5, 4 kickers)" || playerHigh.Score <= cpuHigh.Score)
+            throw new Exception("Queen-high showdown kicker labels failed");
+        if (BestHoldemHand(Cards("AC AD KH QS JC 4D 3H")).Name != "Pair of Aces (K, Q, J kickers)")
+            throw new Exception("Pair kicker labels failed");
+        if (BestHoldemHand(Cards("AC AD KH KS QC 4D 3H")).Name != "Two Pair, Pair of Aces Pair of Kings (Q kicker)")
+        {
+            // The original evaluator preserves its own spacing and pair ordering.
+            var two = BestHoldemHand(Cards("AC AD KH KS QC 4D 3H")).Name;
+            if (!two.StartsWith("Two Pair,") || !two.EndsWith(" (Q kicker)"))
+                throw new Exception("Two-pair kicker label failed");
+        }
+        if (!BestHoldemHand(Cards("AC AD AH KS QC 4D 3H")).Name.EndsWith(" (K, Q kickers)") ||
+            !BestHoldemHand(Cards("AC AD AH AS QC 4D 3H")).Name.EndsWith(" (Q kicker)"))
+            throw new Exception("Trips or quads kicker labels failed");
+        if (BestHoldemHand(Cards("AC KC JC 8C 4C 2C 3H")).Name != "Ace High Flush (K, J, 8, 4 ranks)" ||
+            BestHoldemHand(Cards("AC 2D 3S 4C 5H KD QH")).Name != "5 High Straight" ||
+            BestHoldemHand(Cards("AC AD AH KS KC 4D 3H")).Name.Contains("kicker"))
+            throw new Exception("Flush, straight or full-house label failed");
         if (HandValue != originalScore) throw new Exception("Hold'em changed original game score");
         var random = new Random(42);
         var deck = (from r in "23456789TJQKA" from s in "CDHS" select $"{r}{s}").ToArray();
@@ -186,7 +208,7 @@ static class Program
         var highDeck = new[] { "AC", "KC", "7D", "QD" }
             .Concat(deck.Where(card => !new[] { "AC", "KC", "7D", "QD" }.Contains(card))).ToArray();
         game.Start(highDeck);
-        if (game.PlayerHandName != "Ace High" || game.ComputerHandName != "")
+        if (game.PlayerHandName != "Ace High (7 kicker)" || game.ComputerHandName != "")
             throw new Exception("Pre-flop high-card label failed");
         Console.WriteLine("PASS: Hold'em best-of-seven, ties, kickers, blinds, betting, board progression, live hand labels, showdown and fold.");
     }

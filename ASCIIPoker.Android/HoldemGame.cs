@@ -46,7 +46,9 @@ namespace ASCIIPoker
             string[] names = { "2", "3", "4", "5", "6", "7", "8", "9", "10", "Jack", "Queen", "King", "Ace" };
             int first = ranks.IndexOf(hole[0][0]), second = ranks.IndexOf(hole[1][0]);
             string name = names[Math.Max(first, second)];
-            return first == second ? "Pair of " + name + "s" : name + " High";
+            if (first == second) return "Pair of " + name + "s";
+            char lower = ranks[Math.Min(first, second)];
+            return name + " High (" + (lower == 'T' ? "10" : lower.ToString()) + " kicker)";
         }
 
         internal HoldemGame(Func<IEnumerable<string>, (long Score, string Name)> rank)

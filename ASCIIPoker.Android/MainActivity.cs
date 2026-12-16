@@ -1862,6 +1862,7 @@ namespace ASCIIPoker
             long previous = HandValue;
             long best = -1;
             string name = "";
+            string[] bestCards = Array.Empty<string>();
             try
             {
                 for (int a = 0; a < hand.Length - 4; a++)
@@ -1870,16 +1871,36 @@ namespace ASCIIPoker
                 for (int d = c + 1; d < hand.Length - 1; d++)
                 for (int e = d + 1; e < hand.Length; e++)
                 {
-                    string candidate = EvaluateHand(new[] { hand[a], hand[b], hand[c], hand[d], hand[e] });
+                    string[] five = { hand[a], hand[b], hand[c], hand[d], hand[e] };
+                    string candidate = EvaluateHand(five);
                     if (HandValue > best)
                     {
                         best = HandValue;
                         name = candidate;
+                        bestCards = five;
                     }
                 }
-                return (best, name);
+                return (best, DescribeHoldemKickers(name, bestCards));
             }
             finally { HandValue = previous; }
+        }
+
+        // Describe only the actual best five cards, without changing their score.
+        private static string DescribeHoldemKickers(string name, string[] five)
+        {
+            if (name.Contains("Straight") || name.Contains("Full House") || name == "Royal Flush")
+                return name;
+            const string ranks = "23456789TJQKA";
+            var groups = five.GroupBy(card => card[0]).ToArray();
+            var singles = groups.Where(group => group.Count() == 1)
+                .Select(group => group.Key).OrderByDescending(rank => ranks.IndexOf(rank)).ToArray();
+            bool highCardOrFlush = groups.Length == 5;
+            if (highCardOrFlush) singles = singles.Skip(1).ToArray();
+            if (singles.Length == 0) return name;
+            string detail = string.Join(", ", singles.Select(rank => rank == 'T' ? "10" : rank.ToString()));
+            // Lower flush cards are tie-break ranks, rather than kickers.
+            return name + " (" + detail + (name.Contains("Flush") ? " ranks" :
+                singles.Length == 1 ? " kicker" : " kickers") + ")";
         }
 
         public static int SetDifficulty()

@@ -7,7 +7,7 @@ Legacy Google ads and Xamarin.Essentials were removed; sound preferences use
 Android shared preferences. No network permissions are requested.
 
 - Android 6.0+ (API 23), target Android 16 (API 36).
-- ARM64 APK, version 2.3.6 (65).
+- ARM64 APK, version 2.3.7 (66).
 - Package ID: com.asciipoker.asciipoker.
 - Download `ASCIIPoker.apk` from [the latest GitHub release](https://github.com/ARMoir/ASCIIPoker/releases/latest) (sign in if required). The Actions artifact ZIP remains available as a fallback.
 - CI uses a debug signing key for testing. It is not a durable release key;
@@ -76,3 +76,7 @@ Reveal CPU cards and hand name only at showdown. A fold by either side keeps the
 ## 2.3.6 Simple dealer marker
 
 Replace the multiline ASCII chip with a single orange `(D)` in the existing Tandy typeface, slightly enlarged and centered beside the current dealer's cards. Dealer rotation, table spacing and game logic are unchanged.
+
+## 2.3.7 Hold'em kicker descriptions
+
+Live and showdown names now include the relevant kicker ranks from the best five cards in descending order. Pre-flop unpaired cards show the lower hole card; flushes list their lower tie-break ranks, and straights, full houses and straight flushes have no kicker suffix. No scoring or Draw changes. Tests cover the reported queen-high showdown and other hand categories.
