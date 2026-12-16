@@ -139,7 +139,7 @@ namespace ASCIIPoker
                  "Play credits only. 5/10 blinds; 10/20 limit.");
             deal.Text = game.Balance < HoldemGame.MinimumStack && !game.Active ? "Refill" : "Deal";
             call.Text = game.ToCall > 0 ? "Call " + game.ToCall : "Check";
-            raise.Text = game.ToCall > 0 ? "Raise" : "Bet";
+            raise.Text = game.HasBet ? "Raise" : "Bet";
             fold.Text = "Fold";
             deal.Enabled = !game.Active;
             call.Enabled = fold.Enabled = game.Active && game.Actor == 0;

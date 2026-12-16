@@ -28,6 +28,7 @@ namespace ASCIIPoker
         internal List<string> Board { get; } = new();
         internal int Stake => Street < 2 ? 10 : 20;
         internal int ToCall => Math.Max(paid[0], paid[1]) - paid[Actor];
+        internal bool HasBet => Math.Max(paid[0], paid[1]) > 0;
         internal bool CanRaise => Active && Math.Max(paid[0], paid[1]) < 2 * Stake;
         internal string StreetName => new[] { "Pre-flop", "Flop", "Turn", "River" }[Street];
 
