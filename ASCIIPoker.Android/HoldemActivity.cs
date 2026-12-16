@@ -17,7 +17,8 @@ namespace ASCIIPoker
     {
         private readonly HoldemGame game = new(MainActivity.BestHoldemHand);
         private TextView[] player, computer, board;
-        private TextView header, status, footer;
+        private TextView header, status, footer, playerChip, computerChip;
+        private const string DealerChip = "\n .---.\n / D \\\n \\   /\n '---'";
         private Button deal, call, raise, fold;
         private MediaPlayer beep1, beep2, beep4;
 
@@ -41,6 +42,40 @@ namespace ASCIIPoker
             header = FindViewById<TextView>(Resource.Id.Trophies);
             status = FindViewById<TextView>(Resource.Id.consoleView);
             footer = FindViewById<TextView>(Resource.Id.Bottomtext);
+
+            // Reuse the original card views, but move CPU cards into their own
+            // row. The spacer expands on tall screens; small screens scroll.
+            var scroll = FindViewById<ScrollView>(Resource.Id.scroll);
+            scroll.FillViewport = true;
+            var content = FindViewById<LinearLayout>(Resource.Id.linearLayout1);
+            var playerRow = FindViewById<LinearLayout>(Resource.Id.MyCardBar);
+            playerChip = FindViewById<TextView>(Resource.Id.Card3);
+            playerRow.WeightSum = 5f;
+            playerRow.SetGravity(GravityFlags.Center);
+            var cpuRow = new LinearLayout(this) { Orientation = Android.Widget.Orientation.Horizontal, WeightSum = 5f };
+            cpuRow.SetGravity(GravityFlags.Center);
+            foreach (var card in computer)
+            {
+                playerRow.RemoveView(card);
+                cpuRow.AddView(card, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WrapContent, 1f));
+            }
+            computerChip = new TextView(this);
+            computerChip.SetIncludeFontPadding(false);
+            cpuRow.AddView(computerChip, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WrapContent, 1f));
+            var cpuLabel = new TextView(this) { Text = "CPU" };
+            cpuLabel.SetIncludeFontPadding(false);
+            int insert = content.IndexOfChild(footer);
+            content.AddView(new View(this), insert++, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, 0, 1f));
+            content.AddView(cpuLabel, insert++, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent));
+            content.AddView(cpuRow, insert, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent));
+            foreach (var chip in new[] { playerChip, computerChip })
+            {
+                chip.Text = DealerChip;
+                chip.Gravity = GravityFlags.Center;
+                chip.ContentDescription = "Dealer button";
+                chip.Visibility = ViewStates.Invisible;
+            }
+
             deal = FindViewById<Button>(Resource.Id.Deal);
             call = FindViewById<Button>(Resource.Id.BetR1);
             raise = FindViewById<Button>(Resource.Id.Draw);
@@ -49,8 +84,8 @@ namespace ASCIIPoker
             FindViewById<Spinner>(Resource.Id.BetSpinner).Visibility = ViewStates.Gone;
             var font = Typeface.CreateFromAsset(Assets, "PxPlus_TandyNew_225-2y.ttf");
             var allCards = player.Concat(computer).Concat(board)
-                .Append(FindViewById<TextView>(Resource.Id.Card3)).ToArray();
-            var messages = new[] { header, status, footer };
+                .Append(playerChip).Append(computerChip).ToArray();
+            var messages = new[] { header, status, footer, cpuLabel };
             var buttons = new[] { deal, call, raise, fold };
             var green = Color.ParseColor("#00fb00");
             var orange = Color.ParseColor("#fb7e00");
@@ -60,6 +95,8 @@ namespace ASCIIPoker
                 card.SetTextColor(green);
                 card.Clickable = false;
             }
+            playerChip.SetTextColor(orange);
+            computerChip.SetTextColor(orange);
             foreach (var message in messages)
             {
                 message.Typeface = font;
@@ -200,8 +237,11 @@ namespace ASCIIPoker
 
         private void Render()
         {
-            header.Text = "YOU (" + game.Balance + ")    CPU" +
-                (game.Player.Count == 0 ? "" : game.PlayerDealer ? "  [YOU D]" : "  [CPU D]");
+            header.Text = "YOU (" + game.Balance + ")";
+            playerChip.Visibility = game.Player.Count == 2 && game.PlayerDealer
+                ? ViewStates.Visible : ViewStates.Invisible;
+            computerChip.Visibility = game.Player.Count == 2 && !game.PlayerDealer
+                ? ViewStates.Visible : ViewStates.Invisible;
             for (int i = 0; i < 2; i++)
             {
                 player[i].Text = game.Player.Count > i ? Face(game.Player[i]) : MainActivity.CardBack;

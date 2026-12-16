@@ -7,7 +7,7 @@ Legacy Google ads and Xamarin.Essentials were removed; sound preferences use
 Android shared preferences. No network permissions are requested.
 
 - Android 6.0+ (API 23), target Android 16 (API 36).
-- ARM64 APK, version 2.3.2 (61).
+- ARM64 APK, version 2.3.3 (62).
 - Package ID: com.asciipoker.asciipoker.
 - Download `ASCIIPoker.apk` from [the latest GitHub release](https://github.com/ARMoir/ASCIIPoker/releases/latest) (sign in if required). The Actions artifact ZIP remains available as a fallback.
 - CI uses a debug signing key for testing. It is not a durable release key;
@@ -60,3 +60,7 @@ The bottom text shows the player's current made hand from the dealt hole cards a
 ## 2.3.2 Hold'em menu and sound
 
 Hold'em now inflates the existing action-bar menu, with 5 Card Draw to return to the original game, About, Exit, and the original sound action. The Sound preference is shared with Draw and persisted in the existing preferences. Deal, street changes, betting and hand endings use the bundled Tandy beeps. Audio is paused when leaving the activity and released on destruction. Device validation of the menu and audio remains necessary.
+
+## 2.3.3 Hold'em table layout
+
+The player's two cards stay at the top, the community cards remain in the middle, and the CPU's cards now have their own row near the bottom above the hand descriptions. A Tandy-font ASCII dealer button marked D moves between the two rows as the dealer rotates. The scroll area fills available height, with an expandable spacer on tall displays and scrolling on smaller screens. Existing Draw layout and game rules are unchanged. Device testing remains necessary.
