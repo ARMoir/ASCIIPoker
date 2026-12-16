@@ -39,16 +39,21 @@ namespace ASCIIPoker
         private string DescribeHand(List<string> hole)
         {
             if (hole.Count != 2) return "";
-            if (Board.Count >= 3) return rank(hole.Concat(Board)).Name;
+            if (Board.Count >= 3)
+            {
+                string description = rank(hole.Concat(Board)).Name;
+                if (Showdown) return description;
+                // Keep the live label short; reveal tie-break ranks at showdown.
+                int suffix = description.IndexOf(" (", StringComparison.Ordinal);
+                return suffix < 0 ? description : description.Substring(0, suffix);
+            }
 
             // Pre-flop only has two cards: report a made pair or high card.
             const string ranks = "23456789TJQKA";
             string[] names = { "2", "3", "4", "5", "6", "7", "8", "9", "10", "Jack", "Queen", "King", "Ace" };
             int first = ranks.IndexOf(hole[0][0]), second = ranks.IndexOf(hole[1][0]);
             string name = names[Math.Max(first, second)];
-            if (first == second) return "Pair of " + name + "s";
-            char lower = ranks[Math.Min(first, second)];
-            return name + " High (" + (lower == 'T' ? "10" : lower.ToString()) + " kicker)";
+            return first == second ? "Pair of " + name + "s" : name + " High";
         }
 
         internal HoldemGame(Func<IEnumerable<string>, (long Score, string Name)> rank)

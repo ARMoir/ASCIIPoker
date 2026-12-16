@@ -159,8 +159,8 @@ static class Program
             throw new Exception("Flop transition failed");
         for (int street=1;street<=3;street++)
         {
-            if (game.PlayerHandName != BestHoldemHand(game.Player.Concat(game.Board)).Name ||
-                game.ComputerHandName != "")
+            if (game.PlayerHandName != BestHoldemHand(game.Player.Concat(game.Board)).Name.Split(" (")[0] ||
+                game.PlayerHandName.Contains(" (") || game.ComputerHandName != "")
                 throw new Exception("Live hand label or CPU privacy failed");
             game.Act(0);
             game.Act(0);
@@ -208,8 +208,27 @@ static class Program
         var highDeck = new[] { "AC", "KC", "7D", "QD" }
             .Concat(deck.Where(card => !new[] { "AC", "KC", "7D", "QD" }.Contains(card))).ToArray();
         game.Start(highDeck);
-        if (game.PlayerHandName != "Ace High (7 kicker)" || game.ComputerHandName != "")
+        if (game.PlayerHandName != "Ace High" || game.ComputerHandName != "")
             throw new Exception("Pre-flop high-card label failed");
+        // Reproduce the reported queen-high river; only showdown adds kickers.
+        string[] known = Cards("8S 7S JD 3D AC 4S QD 2S KC 5D KH 9S");
+        var knownDeck = known.Concat(deck.Where(card => !known.Contains(card))).ToArray();
+        var comparison = new ASCIIPoker.HoldemGame(BestHoldemHand);
+        comparison.Start(knownDeck);
+        for (int s = 0; s < 3; s++)
+        {
+            if (comparison.PlayerHandName.Contains(" (") || comparison.ComputerHandName != "")
+                throw new Exception("Kickers revealed early");
+            comparison.Act(0);
+            comparison.Act(0);
+        }
+        if (comparison.PlayerHandName != "Queen High" || comparison.ComputerHandName != "")
+            throw new Exception("River label must remain short until showdown");
+        comparison.Act(0);
+        comparison.Act(0);
+        if (!comparison.Showdown || comparison.PlayerHandName != playerHigh.Name ||
+            comparison.ComputerHandName != cpuHigh.Name || !comparison.Message.Contains("You win "))
+            throw new Exception("Showdown must reveal both kicker descriptions");
         Console.WriteLine("PASS: Hold'em best-of-seven, ties, kickers, blinds, betting, board progression, live hand labels, showdown and fold.");
     }
 }
