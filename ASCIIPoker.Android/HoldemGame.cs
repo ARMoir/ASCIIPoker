@@ -33,8 +33,8 @@ namespace ASCIIPoker
         internal string StreetName => new[] { "Pre-flop", "Flop", "Turn", "River" }[Street];
 
         internal string PlayerHandName => DescribeHand(Player);
-        // Reveal the opponent's hand only when the hand has ended, including folds.
-        internal string ComputerHandName => Active ? "" : DescribeHand(Computer);
+        // A fold ends the hand without a showdown; keep the CPU cards private.
+        internal string ComputerHandName => Showdown ? DescribeHand(Computer) : "";
 
         private string DescribeHand(List<string> hole)
         {

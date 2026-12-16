@@ -7,7 +7,7 @@ Legacy Google ads and Xamarin.Essentials were removed; sound preferences use
 Android shared preferences. No network permissions are requested.
 
 - Android 6.0+ (API 23), target Android 16 (API 36).
-- ARM64 APK, version 2.3.4 (63).
+- ARM64 APK, version 2.3.5 (64).
 - Package ID: com.asciipoker.asciipoker.
 - Download `ASCIIPoker.apk` from [the latest GitHub release](https://github.com/ARMoir/ASCIIPoker/releases/latest) (sign in if required). The Actions artifact ZIP remains available as a fallback.
 - CI uses a debug signing key for testing. It is not a durable release key;
@@ -55,7 +55,7 @@ Open **Texas Hold'em** in the overflow menu. Back returns to the original five-c
 
 ## 2.3.1 Live Hold'em hand names
 
-The bottom text shows the player's current made hand from the dealt hole cards and revealed board. Pre-flop displays a pair or high card; flop through river use the existing best-five evaluator. At the end both hands and the winner (or split pot) are displayed. After a fold, both hole cards are revealed and the labels describe the cards available at that moment; the winner is determined by the fold, not by comparing hand strength. No undealt community cards are exposed.
+The bottom text shows the player's current made hand from the dealt hole cards and revealed board. Pre-flop displays a pair or high card; flop through river use the existing best-five evaluator. At the end both hands and the winner (or split pot) are displayed. As of 2.3.5, after a fold the CPU cards and hand name remain hidden; the winner is determined by the fold, not by comparing hand strength. No undealt community cards are exposed.
 
 ## 2.3.2 Hold'em menu and sound
 
@@ -68,3 +68,7 @@ The player's two cards stay at the top, the community cards remain in the middle
 ## 2.3.4 Compact Hold'em table
 
 Remove the expandable middle spacer and use a fixed 8dp gap before the CPU label. Preserve the three separate card rows and scrolling. Replace the dealer marker with a five-line, nine-column ASCII chip with patterned edges and a central D; size it independently to prevent wrapping. No poker logic or Draw layout changes. Android device validation is still required.
+
+## 2.3.5 Hold'em fold privacy
+
+Reveal CPU cards and hand name only at showdown. A fold by either side keeps the CPU cards face down and preserves the player's current hand description and winner message. Regression tests cover either player folding on all four streets and the existing showdown behavior. No changes to Draw or betting rules.

@@ -160,9 +160,29 @@ static class Program
         game.Act(2);
         if (game.Active || game.Showdown || game.Pot != 0 || game.Balance != before - 10)
             throw new Exception("Fold settlement failed");
-        if (game.PlayerHandName != "Pair of 2s" || game.ComputerHandName != "Pair of 2s" ||
+        if (game.PlayerHandName != "Pair of 2s" || game.ComputerHandName != "" ||
             !game.Message.Contains("Winner by fold.") || !game.Message.Contains("CPU wins"))
             throw new Exception("Fold result labels failed");
+        // Either player may fold on any street without revealing the CPU hand.
+        for (int street = 0; street <= 3; street++)
+        for (int who = 0; who <= 1; who++)
+        {
+            var folded = new ASCIIPoker.HoldemGame(BestHoldemHand);
+            folded.Start(deck);
+            for (int s = 0; s < street; s++)
+            {
+                folded.Act(0);
+                folded.Act(0);
+            }
+            if (folded.Actor != who) folded.Act(0);
+            int boardCount = folded.Board.Count;
+            string playerName = folded.PlayerHandName;
+            folded.Act(2);
+            if (folded.Active || folded.Showdown || folded.ComputerHandName != "" ||
+                folded.PlayerHandName != playerName || folded.Board.Count != boardCount ||
+                !folded.Message.Contains(who == 0 ? "CPU wins" : "You win "))
+                throw new Exception("Fold privacy or settlement failed on street " + street);
+        }
         var highDeck = new[] { "AC", "KC", "7D", "QD" }
             .Concat(deck.Where(card => !new[] { "AC", "KC", "7D", "QD" }.Contains(card))).ToArray();
         game.Start(highDeck);
