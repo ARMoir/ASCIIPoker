@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace ASCIIPoker
 {
-    // Heads-up fixed-limit Hold'em; independent play-credit session.
+    // Heads-up fixed-limit Hold'em; independent play-credit balance.
     // One raise per street and enough starting credits to cover the cap.
     internal sealed class HoldemGame
     {
@@ -56,9 +56,12 @@ namespace ASCIIPoker
             return first == second ? "Pair of " + name + "s" : name + " High";
         }
 
-        internal HoldemGame(Func<IEnumerable<string>, (long Score, string Name)> rank)
+        internal HoldemGame(Func<IEnumerable<string>, (long Score, string Name)> rank,
+            int balance = 1000, bool previousPlayerDealer = false)
         {
             this.rank = rank;
+            Balance = Math.Max(0, balance);
+            playerDealer = previousPlayerDealer;
         }
 
         internal void Start(string[] shuffled)

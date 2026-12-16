@@ -15,7 +15,7 @@ namespace ASCIIPoker
         ConfigurationChanges = Android.Content.PM.ConfigChanges.Orientation | Android.Content.PM.ConfigChanges.ScreenSize)]
     public class HoldemActivity : Activity
     {
-        private readonly HoldemGame game = new(MainActivity.BestHoldemHand);
+        private HoldemGame game;
         private TextView[] player, computer, board;
         private TextView header, status, footer, playerChip, computerChip;
         private const string DealerChip = "(D)";
@@ -30,6 +30,9 @@ namespace ASCIIPoker
             ActionBar?.SetDisplayHomeAsUpEnabled(true);
             using (var prefs = GetSharedPreferences(PackageName + ".xamarinessentials", Android.Content.FileCreationMode.Private))
                 MainActivity.Sound = prefs.GetBoolean("Sound", true);
+            using (var prefs = GetSharedPreferences(PackageName + ".holdem", Android.Content.FileCreationMode.Private))
+                game = new HoldemGame(MainActivity.BestHoldemHand,
+                    prefs.GetInt("Balance", 1000), prefs.GetBoolean("PlayerDealer", false));
             beep1 = MediaPlayer.Create(this, Resource.Raw.pcbeeptandy1);
             beep2 = MediaPlayer.Create(this, Resource.Raw.pcbeeptandy2);
             beep4 = MediaPlayer.Create(this, Resource.Raw.pcbeeptandy4);
@@ -231,7 +234,18 @@ namespace ASCIIPoker
         private void Continue()
         {
             while (game.Active && game.Actor == 1) game.ComputerTurn(Random.Shared);
+            SaveProgress();
             Render();
+        }
+
+        private void SaveProgress()
+        {
+            // Save the available credits, not the pot: abandoning a hand
+            // forfeits the credits already committed, just like folding.
+            using var prefs = GetSharedPreferences(PackageName + ".holdem", Android.Content.FileCreationMode.Private);
+            if (!prefs.Edit().PutInt("Balance", game.Balance)
+                .PutBoolean("PlayerDealer", game.PlayerDealer).Commit())
+                Toast.MakeText(this, "Unable to save Hold'em balance.", ToastLength.Short).Show();
         }
 
         // Same five-line Tandy card art and suit/face helpers as Draw.
@@ -245,7 +259,8 @@ namespace ASCIIPoker
 
         private void Render()
         {
-            header.Text = "YOU (" + game.Balance + ")";
+            header.Text = "YOU (" + game.Balance + ")  Trophies {" +
+                MainActivity.SetTrophies(game.Balance) + " }";
             playerChip.Visibility = game.Player.Count == 2 && game.PlayerDealer
                 ? ViewStates.Visible : ViewStates.Invisible;
             computerChip.Visibility = game.Player.Count == 2 && !game.PlayerDealer

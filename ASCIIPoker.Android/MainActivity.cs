@@ -1993,26 +1993,31 @@ namespace ASCIIPoker
 
         public static string SetTrophies()
         {
+            return SetTrophies(Money);
+        }
+
+        public static string SetTrophies(int money)
+        {
 
             string Trophies = " \u263B";
 
-            if (Money > 10000)
+            if (money > 10000)
             {
                 Trophies = Trophies + " \u00A2";
             }
-            if (Money > 50000)
+            if (money > 50000)
             {
                 Trophies = Trophies + " \u0024";
             }
-            if (Money > 100000)
+            if (money > 100000)
             {
                 Trophies = Trophies + " \u00A3";
             }
-            if (Money > 1000000)
+            if (money > 1000000)
             {
                 Trophies = Trophies + " \u00A5";
             }
-            if (Money > 1000000000)
+            if (money > 1000000000)
             {
                 Trophies = Trophies + " \u00A7";
             }

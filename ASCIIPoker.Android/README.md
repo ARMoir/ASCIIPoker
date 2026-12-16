@@ -7,7 +7,7 @@ Legacy Google ads and Xamarin.Essentials were removed; sound preferences use
 Android shared preferences. No network permissions are requested.
 
 - Android 6.0+ (API 23), target Android 16 (API 36).
-- ARM64 APK, version 2.3.8 (67).
+- ARM64 APK, version 2.3.9 (68).
 - Package ID: com.asciipoker.asciipoker.
 - Download `ASCIIPoker.apk` from [the latest GitHub release](https://github.com/ARMoir/ASCIIPoker/releases/latest) (sign in if required). The Actions artifact ZIP remains available as a fallback.
 - CI uses a debug signing key for testing. It is not a durable release key;
@@ -51,7 +51,7 @@ Run `python3 tests/test_hand_ranking.py` with .NET 10 installed. It extracts the
 
 ## 2.3.0 Texas Hold'em
 
-Open **Texas Hold'em** in the overflow menu. Back returns to the original five-card Draw game without changing its hand or saved balance. Hold'em is an offline heads-up fixed-limit game with separate, session-only play credits, rotating dealer, 5/10 blinds, 10/20 bets, one raise per street, and automatic credit refill when fewer than 120 credits remain at the next deal. No all-ins, side pots, real money, or multiplayer. CPU uses only its own cards and visible community cards. Flop, turn and river are dealt from one shuffled deck; the original evaluator compares all five-card combinations, including board-only ties. The new mode reuses the original layout, Tandy font and card art; it does not yet use the Draw sound effects. Existing CI tests now also cover the Hold'em evaluator and betting flow. Device validation is still required.
+Open **Texas Hold'em** in the overflow menu. Back returns to the original five-card Draw game without changing its hand or saved balance. Hold'em is an offline heads-up fixed-limit game with separate play credits (persistent as of 2.3.9), rotating dealer, 5/10 blinds, 10/20 bets, one raise per street, and automatic credit refill when fewer than 120 credits remain at the next deal. No all-ins, side pots, real money, or multiplayer. CPU uses only its own cards and visible community cards. Flop, turn and river are dealt from one shuffled deck; the original evaluator compares all five-card combinations, including board-only ties. The new mode reuses the original layout, Tandy font and card art; it does not yet use the Draw sound effects. Existing CI tests now also cover the Hold'em evaluator and betting flow. Device validation is still required.
 
 ## 2.3.1 Live Hold'em hand names
 
@@ -84,3 +84,7 @@ Live and showdown names now include the relevant kicker ranks from the best five
 ## 2.3.8 Showdown-only kicker descriptions
 
 Keep live and folded hand names concise. Both hands show the relevant kicker or flush tie-break ranks only at showdown. Scoring and the original Draw game are unchanged; the regression test covers the same queen-high river before and after showdown.
+
+## 2.3.9 Persistent Hold'em credits and trophies
+
+Save available play credits and the last dealer position in separate Android shared preferences after each deal or action, including CPU responses. Reopening starts a fresh hand with the saved balance; leaving an unfinished hand forfeits committed credits. The first launch starts with 1,000 credits and the existing refill rule is unchanged. The header shows the original cumulative trophy symbols using the current Hold'em balance and the exact original Draw thresholds. Draw's money.txt and behavior are unchanged. Tests cover reconstructed sessions, zero balance/refill, abandoned hands, dealer rotation and trophy boundaries; Android preference persistence requires device validation.

@@ -8,6 +8,9 @@ source = (root / "ASCIIPoker.Android/MainActivity.cs").read_text(encoding="utf-8
 start = source.index("        public static string EvaluateHand(string Hand)")
 end = source.index("        public static int SetDifficulty()", start)
 method = source[start:end]
+trophy_start = source.index("        public static string SetTrophies(int money)")
+trophy_end = source.index("        public static int NextRandom(", trophy_start)
+method += source[trophy_start:trophy_end]
 program = """
 using System;
 using System.Collections.Generic;
@@ -229,7 +232,33 @@ static class Program
         if (!comparison.Showdown || comparison.PlayerHandName != playerHigh.Name ||
             comparison.ComputerHandName != cpuHigh.Name || !comparison.Message.Contains("You win "))
             throw new Exception("Showdown must reveal both kicker descriptions");
-        Console.WriteLine("PASS: Hold'em best-of-seven, ties, kickers, blinds, betting, board progression, live hand labels, showdown and fold.");
+        // Reconstruct a fresh session using the saved available credits and dealer.
+        var resumed = new ASCIIPoker.HoldemGame(BestHoldemHand, comparison.Balance, comparison.PlayerDealer);
+        if (resumed.Balance != comparison.Balance || resumed.Active)
+            throw new Exception("Saved balance restoration failed");
+        resumed.Start(deck);
+        if (resumed.PlayerDealer == comparison.PlayerDealer ||
+            resumed.Balance != comparison.Balance - (resumed.PlayerDealer ? 5 : 10))
+            throw new Exception("Saved dealer rotation or blind deduction failed");
+        int committedBalance = resumed.Balance;
+        var abandoned = new ASCIIPoker.HoldemGame(BestHoldemHand, committedBalance, resumed.PlayerDealer);
+        if (abandoned.Active || abandoned.Pot != 0 || abandoned.Balance != committedBalance)
+            throw new Exception("Abandoned hand incorrectly refunded");
+        var empty = new ASCIIPoker.HoldemGame(BestHoldemHand, 0);
+        if (empty.Balance != 0) throw new Exception("Zero balance not restored");
+        empty.Start(deck);
+        if (empty.Balance != 995) throw new Exception("Existing refill rule changed");
+        string trophies = " \u263B";
+        int[] limits = {10000, 50000, 100000, 1000000, 1000000000};
+        string[] awards = {" \u00A2", " \u0024", " \u00A3", " \u00A5", " \u00A7"};
+        if (SetTrophies(1000) != trophies) throw new Exception("Starter trophy failed");
+        for (int i = 0; i < limits.Length; i++)
+        {
+            if (SetTrophies(limits[i]) != trophies) throw new Exception("Trophy boundary changed");
+            trophies += awards[i];
+            if (SetTrophies(limits[i]+1) != trophies) throw new Exception("Trophy award failed");
+        }
+        Console.WriteLine("PASS: Hold'em ranking, gameplay, saved-balance restoration, dealer rotation and original trophy thresholds.");
     }
 }
 """
