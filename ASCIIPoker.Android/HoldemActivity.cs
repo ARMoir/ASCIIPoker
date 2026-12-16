@@ -18,7 +18,7 @@ namespace ASCIIPoker
         private readonly HoldemGame game = new(MainActivity.BestHoldemHand);
         private TextView[] player, computer, board;
         private TextView header, status, footer, playerChip, computerChip;
-        private const string DealerChip = "\n .---.\n / D \\\n \\   /\n '---'";
+        private const string DealerChip = "  .---.  \n /#-#-#\\ \n|#  D  #|\n \\#-#-#/ \n  '---'  ";
         private Button deal, call, raise, fold;
         private MediaPlayer beep1, beep2, beep4;
 
@@ -43,8 +43,8 @@ namespace ASCIIPoker
             status = FindViewById<TextView>(Resource.Id.consoleView);
             footer = FindViewById<TextView>(Resource.Id.Bottomtext);
 
-            // Reuse the original card views, but move CPU cards into their own
-            // row. The spacer expands on tall screens; small screens scroll.
+            // Reuse the original card views in a compact three-row table.
+            // Keep the gaps fixed so tall screens do not split the table.
             var scroll = FindViewById<ScrollView>(Resource.Id.scroll);
             scroll.FillViewport = true;
             var content = FindViewById<LinearLayout>(Resource.Id.linearLayout1);
@@ -65,13 +65,15 @@ namespace ASCIIPoker
             var cpuLabel = new TextView(this) { Text = "CPU" };
             cpuLabel.SetIncludeFontPadding(false);
             int insert = content.IndexOfChild(footer);
-            content.AddView(new View(this), insert++, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, 0, 1f));
-            content.AddView(cpuLabel, insert++, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent));
+            var cpuLabelParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent);
+            cpuLabelParams.TopMargin = (int)(8 * Resources.DisplayMetrics.Density + .5f);
+            content.AddView(cpuLabel, insert++, cpuLabelParams);
             content.AddView(cpuRow, insert, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent));
             foreach (var chip in new[] { playerChip, computerChip })
             {
                 chip.Text = DealerChip;
                 chip.Gravity = GravityFlags.Center;
+                chip.SetIncludeFontPadding(false);
                 chip.ContentDescription = "Dealer button";
                 chip.Visibility = ViewStates.Invisible;
             }
@@ -118,6 +120,13 @@ namespace ASCIIPoker
                 float density = Resources.DisplayMetrics.Density;
                 float size = Math.Max(1f, (width / 5f - 4f * density) * 100f / widest);
                 foreach (var card in allCards) card.SetTextSize(ComplexUnitType.Px, size * .92f);
+                // The chip is wider than a card's text. Fit its own glyphs
+                // instead of letting Android wrap and distort the outline.
+                float chipWidth = DealerChip.Split('\n').Max(line => paint.MeasureText(line));
+                float chipSize = Math.Min(size * .92f,
+                    Math.Max(1f, (width / 5f - 4f * density) * 100f / chipWidth));
+                playerChip.SetTextSize(ComplexUnitType.Px, chipSize);
+                computerChip.SetTextSize(ComplexUnitType.Px, chipSize);
                 foreach (var message in messages) message.SetTextSize(ComplexUnitType.Px, size * .85f);
                 foreach (var button in buttons) button.SetTextSize(ComplexUnitType.Px,
                     Math.Min(size * .8f, 18f * density));
@@ -249,7 +258,7 @@ namespace ASCIIPoker
             }
             for (int i = 0; i < 5; i++)
                 board[i].Text = game.Board.Count > i ? Face(game.Board[i]) : MainActivity.CardBack;
-            status.Text = "\n" + game.StreetName + " | Pot: " + game.Pot + "\nCommunity cards";
+            status.Text = game.StreetName + " | Pot: " + game.Pot + "\nCommunity cards";
             footer.Text = "\n" + (game.Player.Count == 0 ? "" :
                 "Your hand: " + game.PlayerHandName + "\n" +
                 (game.Active ? "" : "CPU hand: " + game.ComputerHandName + "\n")) +
